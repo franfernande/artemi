@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { accountUrl, formatUsdc, shortAddress } from "@/lib/format";
 import { getOnboardingAccountState, type OnboardingAccountState } from "@/lib/onboarding";
+import { MisOfertas } from "@/components/wallet/mis-ofertas";
 import type { WalletKind } from "@/lib/passkey-wallet";
 
 const buttonBase = "inline-flex items-center justify-center rounded-full font-medium transition-colors disabled:opacity-60";
@@ -22,6 +23,7 @@ export function AccountPanel({ address, walletKind, onDisconnect }: { address: s
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [refreshKey, setRefreshKey] = useState(0);
   const copyTimer = useRef<number | null>(null);
 
   const refresh = useCallback(async () => {
@@ -109,13 +111,21 @@ export function AccountPanel({ address, walletKind, onDisconnect }: { address: s
         )}
       </div>
 
+      <MisOfertas address={address} refreshKey={refreshKey} />
+
       <div className="grid gap-2">
         <a href={accountUrl(address)} target="_blank" rel="noreferrer" className={`${fullButton} border border-tinta/20 text-tinta hover:bg-cal-2`}>
           <T>Ver en el explorador</T>
         </a>
         <div className="grid grid-cols-2 gap-2">
-          <button type="button" onClick={() => void refresh()} disabled={loading} className={`${fullButton} border border-tinta/20 text-tinta hover:bg-cal-2`}>
-            <T>{loading ? "Actualizando…" : "Actualizar saldo"}</T>
+          <button
+            type="button"
+            onClick={() => {
+              setRefreshKey((key) => key + 1);
+              void refresh();
+            }}
+            disabled={loading} className={`${fullButton} border border-tinta/20 text-tinta hover:bg-cal-2`}>
+            <T>{loading ? "Actualizando…" : "Actualizar"}</T>
           </button>
           <button type="button" onClick={onDisconnect} className={`${fullButton} bg-tinta text-cal hover:bg-malbec`}>
             <T>Salir</T>

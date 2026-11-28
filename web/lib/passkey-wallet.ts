@@ -19,6 +19,8 @@ export type PrfSupport = "unknown" | "supported" | "unsupported";
 
 const SESSION_STORAGE_KEY = "artemi.local-wallet";
 const DEVICE_SECRET_STORAGE_KEY = "artemi.device-wallet-secret";
+// Survives "Salir": lets the login dialog offer "Entrar con mi cuenta" instead of creating a new passkey.
+const KNOWN_PASSKEY_STORAGE_KEY = "artemi.known-passkey";
 const SALT_INPUT = "artemi/stellar/v1";
 const SEED_SUFFIX = "artemi-stellar-seed-v1";
 const textEncoder = new TextEncoder();
@@ -139,7 +141,45 @@ async function keypairFromAssertion(assertion: PublicKeyCredential): Promise<Key
 }
 
 function saveSession(session: StoredWalletSession): void {
-  localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(session));
+  try {
+    localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(session));
+    if (session.kind === "passkey" && session.credentialId) {
+      localStorage.setItem(
+        KNOWN_PASSKEY_STORAGE_KEY,
+        JSON.stringify({ credentialId: session.credentialId, publicKey: session.publicKey }),
+      );
+    }
+  } catch {
+    // Storage blocked (private mode): the session lasts only while the page is open.
+  }
+}
+
+export type KnownPasskey = { credentialId: string; publicKey: string };
+
+export function loadKnownPasskey(): KnownPasskey | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const parsed = JSON.parse(localStorage.getItem(KNOWN_PASSKEY_STORAGE_KEY) ?? "null") as Partial<KnownPasskey> | null;
+    if (parsed && typeof parsed.credentialId === "string" && typeof parsed.publicKey === "string") {
+      return { credentialId: parsed.credentialId, publicKey: parsed.publicKey };
+    }
+  } catch {
+    // Ignore corrupt data.
+  }
+  return null;
+}
+
+export function hasDeviceWallet(): boolean {
+  try {
+    return typeof window !== "undefined" && Boolean(localStorage.getItem(DEVICE_SECRET_STORAGE_KEY));
+  } catch {
+    return false;
+  }
+}
+
+function base64UrlDecode(value: string): Uint8Array {
+  const base64 = value.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(value.length / 4) * 4, "=");
+  return Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
 }
 
 export function loadStoredWalletSession(): StoredWalletSession | null {
@@ -158,7 +198,11 @@ export function loadStoredWalletSession(): StoredWalletSession | null {
 }
 
 export function clearStoredWalletSession(): void {
-  localStorage.removeItem(SESSION_STORAGE_KEY);
+  try {
+    localStorage.removeItem(SESSION_STORAGE_KEY);
+  } catch {
+    // Nothing to clear.
+  }
 }
 
 export async function createPasskeyWallet(): Promise<LocalWallet> {
@@ -225,7 +269,7 @@ export async function createPasskeyWallet(): Promise<LocalWallet> {
   return { kind: "passkey", keypair, credentialId };
 }
 
-export async function loginPasskeyWallet(options?: { persist?: boolean }): Promise<LocalWallet> {
+export async function loginPasskeyWallet(options?: { persist?: boolean; credentialId?: string }): Promise<LocalWallet> {
   if (!webAuthnAvailable()) throw new PasskeyWalletError("unsupported", "Tu navegador no soporta passkeys.");
   const salt = await prfSalt();
   let assertion: PublicKeyCredential | null;
@@ -233,6 +277,10 @@ export async function loginPasskeyWallet(options?: { persist?: boolean }): Promi
     assertion = (await navigator.credentials.get({
       publicKey: {
         challenge: exactArrayBuffer(randomBytes(32)),
+        // With a known credential the browser goes straight to it instead of listing every passkey.
+        ...(options?.credentialId
+          ? { allowCredentials: [{ type: "public-key" as const, id: exactArrayBuffer(base64UrlDecode(options.credentialId)) }] }
+          : {}),
         userVerification: "required",
         timeout: 60_000,
         extensions: publicKeyOptionsExtensions(salt),

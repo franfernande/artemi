@@ -1,4 +1,4 @@
-import { contract, NotFoundError, scValToNative, xdr } from "@stellar/stellar-sdk";
+import { Address, contract, NotFoundError, scValToNative, xdr } from "@stellar/stellar-sdk";
 import type { AuctionEvent, AuctionState, FriendlyError, SignTransaction, TxResult } from "@/lib/auction-types";
 import { Client as GeneratedClient } from "@/lib/contract/auction";
 import { minNextBid } from "@/lib/format";
@@ -273,6 +273,34 @@ export async function readEventsSince(
     .filter((event): event is AuctionEvent => event !== null)
     .reverse();
   return { events, latestLedger: latest.sequence };
+}
+
+export type BidEvent = Extract<AuctionEvent, { kind: "bid" }>;
+
+// Every bid this wallet placed, across all auctions, in a single query. The bidder is a topic of
+// the "bid" event, so the RPC filters it for us. Newest first; limited to the RPC's event window.
+export async function readBidsBy(address: string): Promise<BidEvent[]> {
+  const [latest, health] = await Promise.all([rpcServer.getLatestLedger(), rpcServer.getHealth()]);
+  const start = Math.max(1, health.oldestLedger, latest.sequence - EVENT_LOOKBACK_LEDGERS);
+  const filters = [
+    {
+      type: "contract" as const,
+      contractIds: [AUCTION_CONTRACT_ID],
+      topics: [[xdr.ScVal.scvSymbol("bid").toXDR("base64"), "*", new Address(address).toScVal().toXDR("base64")]],
+    },
+  ];
+  let rawEvents;
+  try {
+    rawEvents = await fetchEventRange(filters, start, latest.sequence);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (!/startLedger|ledger.*range|-32600/i.test(message)) throw error;
+    rawEvents = await fetchEventRange(filters, (await rpcServer.getHealth()).oldestLedger, latest.sequence);
+  }
+  return rawEvents
+    .map(decodeEvent)
+    .filter((event): event is BidEvent => event?.kind === "bid" && event.bidder === address)
+    .reverse();
 }
 
 // Stable identity for merging incremental pages without duplicates.

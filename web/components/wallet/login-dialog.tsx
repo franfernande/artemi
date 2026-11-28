@@ -24,6 +24,8 @@ type LoginDialogProps = {
   progress: LoginProgressStep[];
   prfSupport: PrfSupport;
   forceDeviceFallback: boolean;
+  // Account already used in this browser: entering with it comes first so nobody creates a second wallet by mistake.
+  knownAccount: "passkey" | "device" | null;
   onClose: () => void;
   onRetry: () => void;
   onCreatePasskey: () => void;
@@ -121,6 +123,7 @@ export function LoginDialog({
   progress,
   prfSupport,
   forceDeviceFallback,
+  knownAccount,
   onClose,
   onRetry,
   onCreatePasskey,
@@ -141,7 +144,8 @@ export function LoginDialog({
   const restoreFocusRef = useRef<HTMLElement | null>(null);
 
   const busy = stage === "working" || stage === "preparing";
-  const useDevicePrimary = prfSupport === "unsupported" || forceDeviceFallback;
+  const useDevicePrimary = knownAccount === "device" || prfSupport === "unsupported" || forceDeviceFallback;
+  const passkeyKnown = knownAccount === "passkey";
 
   useScrollLock(open);
 
@@ -305,12 +309,41 @@ export function LoginDialog({
             {useDevicePrimary ? (
               <>
                 <button ref={primaryChoiceRef} type="button" onClick={onCreateDevice} className={primaryButtonClass}>
-                  <T>Crear cuenta en este dispositivo</T>
+                  <T>{knownAccount === "device" ? "Entrar con la cuenta de este dispositivo" : "Crear cuenta en este dispositivo"}</T>
                 </button>
-                <p className="mt-3 rounded-lg border border-ocre/40 bg-ocre/10 px-3 py-2 text-sm leading-relaxed text-tinta-2">
-                  <T>Tu navegador no soporta passkeys con recuperación segura. Esta cuenta queda guardada en este navegador:
-                  si borrás los datos, la perdés.</T>
+                {knownAccount === "device" ? (
+                  <p className="mt-3 text-center text-sm leading-relaxed text-tinta-2">
+                    <T>Es la misma cuenta que usaste antes en este navegador, con tus ofertas y tu saldo.</T>
+                  </p>
+                ) : (
+                  <p className="mt-3 rounded-lg border border-ocre/40 bg-ocre/10 px-3 py-2 text-sm leading-relaxed text-tinta-2">
+                    <T>Tu navegador no soporta passkeys con recuperación segura. Esta cuenta queda guardada en este navegador:
+                    si borrás los datos, la perdés.</T>
+                  </p>
+                )}
+              </>
+            ) : passkeyKnown ? (
+              <>
+                <button
+                  ref={primaryChoiceRef}
+                  type="button"
+                  onClick={onLoginPasskey}
+                  className={`${primaryButtonClass} flex items-center justify-center gap-3`}
+                >
+                  <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden>
+                    <path d="M7 11a5 5 0 0 1 10 0v3c0 3-1 5-2 7" strokeLinecap="round" />
+                    <path d="M5 13a7 7 0 0 1 14 0v2" strokeLinecap="round" />
+                    <path d="M9 11a3 3 0 0 1 6 0v4c0 2-.5 4-1.5 5.5" strokeLinecap="round" />
+                    <path d="M12 11v4c0 1.5-.2 3-.8 4.5" strokeLinecap="round" />
+                  </svg>
+                  <T>Entrar con mi cuenta</T>
+                </button>
+                <p className="mt-3 text-center text-sm leading-relaxed text-tinta-2">
+                  <T>Usá la misma huella, Face ID o PIN de la vez anterior.</T>
                 </p>
+                <button type="button" onClick={onCreatePasskey} className="mt-3 min-h-11 w-full rounded-full px-4 text-sm font-medium text-malbec transition-colors hover:bg-malbec/5">
+                  <T>Crear una cuenta nueva</T>
+                </button>
               </>
             ) : (
               <>
@@ -326,16 +359,12 @@ export function LoginDialog({
                     <path d="M9 11a3 3 0 0 1 6 0v4c0 2-.5 4-1.5 5.5" strokeLinecap="round" />
                     <path d="M12 11v4c0 1.5-.2 3-.8 4.5" strokeLinecap="round" />
                   </svg>
-                  <T>Entrar con huella o Face ID</T>
+                  <T>Crear cuenta con huella o Face ID</T>
                 </button>
                 <p className="mt-3 text-center text-sm leading-relaxed text-tinta-2">
                   <T>Creamos tu cuenta de la muestra en un toque. Sin contraseñas ni apps.</T>
                 </p>
-                <button
-                  type="button"
-                  onClick={onLoginPasskey}
-                  className="mt-3 min-h-11 w-full rounded-full px-4 text-sm font-medium text-malbec transition-colors hover:bg-malbec/5"
-                >
+                <button type="button" onClick={onLoginPasskey} className="mt-3 min-h-11 w-full rounded-full px-4 text-sm font-medium text-malbec transition-colors hover:bg-malbec/5">
                   <T>Ya tengo cuenta de la muestra</T>
                 </button>
               </>

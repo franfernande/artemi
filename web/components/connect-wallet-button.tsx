@@ -100,7 +100,7 @@ export function ConnectWalletButton() {
           </svg>
         </button>
         {panelOpen && (
-          <div id="panel-cuenta" className="cartela absolute right-0 top-full z-50 mt-2 w-[calc(100vw-1.5rem)] max-w-sm overflow-hidden sm:w-96">
+          <div id="panel-cuenta" className="cartela absolute right-0 top-full z-50 mt-2 max-h-[calc(100dvh-6rem)] w-[calc(100vw-1.5rem)] max-w-sm overflow-y-auto overscroll-contain sm:w-96">
             <AccountPanel address={address} walletKind={walletKind} onDisconnect={() => void disconnect()} />
           </div>
         )}

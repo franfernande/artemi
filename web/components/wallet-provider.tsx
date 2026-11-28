@@ -10,7 +10,9 @@ import {
   createDeviceWallet,
   createPasskeyWallet,
   detectPrfSupport,
+  hasDeviceWallet,
   loadDeviceWallet,
+  loadKnownPasskey,
   loadStoredWalletSession,
   loginPasskeyWallet,
   passkeyErrorMessage,
@@ -35,6 +37,8 @@ type WalletContextValue = {
   disconnect: () => Promise<void>;
   signTransaction: SignTransaction;
 };
+
+type KnownAccount = "passkey" | "device" | null;
 
 type LoginRetryAction = "create-passkey" | "login-passkey" | "create-device" | "external";
 
@@ -92,6 +96,7 @@ export function WalletProvider({ networkPassphrase, children }: { networkPassphr
   const [balance, setBalance] = useState<bigint | null>(null);
   const [prfSupport, setPrfSupport] = useState<PrfSupport>("unknown");
   const [forceDeviceFallback, setForceDeviceFallback] = useState(false);
+  const [knownAccount, setKnownAccount] = useState<KnownAccount>(null);
   const retryActionRef = useRef<LoginRetryAction>("create-passkey");
 
   const keypairRef = useRef<Keypair | null>(null);
@@ -129,6 +134,9 @@ export function WalletProvider({ networkPassphrase, children }: { networkPassphr
         }
         keypairRef.current = device.keypair;
       }
+      // Refs first: the wallet kit fires its first event as soon as it loads and checks them.
+      walletKindRef.current = stored.kind;
+      addressRef.current = stored.publicKey;
       setAddress(stored.publicKey);
       setWalletKind(stored.kind);
     }, 0);
@@ -153,9 +161,13 @@ export function WalletProvider({ networkPassphrase, children }: { networkPassphr
       if (cancelled) return;
       unsubscribe = [
         kit.on(KitEventType.STATE_UPDATED, (event) => {
-          if (walletKindRef.current === "external" || walletKindRef.current === null) {
+          const kind = walletKindRef.current;
+          if (kind === "external") {
             setAddress(event.payload.address ?? null);
-            if (event.payload.address) setWalletKind("external");
+          } else if (kind === null && event.payload.address) {
+            // Albedo/Varial remembered from a previous visit. With no address it says nothing about our local wallets.
+            setAddress(event.payload.address);
+            setWalletKind("external");
           }
         }),
         kit.on(KitEventType.DISCONNECT, () => {
@@ -178,16 +190,6 @@ export function WalletProvider({ networkPassphrase, children }: { networkPassphr
       window.clearTimeout(loginTimeoutRef.current);
       loginTimeoutRef.current = null;
     }
-  }, []);
-
-  const discardPendingLocalWallet = useCallback(() => {
-    const pending = pendingLocalWalletRef.current;
-    if (!pending) return;
-    pendingLocalWalletRef.current = null;
-    if (keypairRef.current === pending.keypair) keypairRef.current = null;
-    clearStoredWalletSession();
-    setAddress(null);
-    setWalletKind(null);
   }, []);
 
   const resolveConnect = useCallback((value: string | null) => {
@@ -213,6 +215,7 @@ export function WalletProvider({ networkPassphrase, children }: { networkPassphr
     setForceDeviceFallback(false);
     acknowledgedAddressRef.current = null;
     pendingLocalWalletRef.current = null;
+    setKnownAccount(loadKnownPasskey() ? "passkey" : hasDeviceWallet() ? "device" : null);
     setDialogOpen(true);
     setConnecting(true);
     const promise = new Promise<string | null>((resolve) => {
@@ -226,13 +229,20 @@ export function WalletProvider({ networkPassphrase, children }: { networkPassphr
     const currentStage = stageRef.current;
     clearLoginTimeout();
     loginGenerationRef.current += 1;
-    if (currentStage !== "success" && currentStage !== "partial") discardPendingLocalWallet();
-    const acknowledged = currentStage === "success" ? acknowledgedAddressRef.current : null;
+    // Once the wallet exists (passkey created or key saved) it is kept even if the user closes while
+    // the account is being prepared: discarding it forced creating a new wallet on every visit.
+    // The missing steps can be finished from /empezar.
+    const acknowledged =
+      currentStage === "success"
+        ? acknowledgedAddressRef.current
+        : currentStage === "preparing" || currentStage === "partial"
+          ? (pendingLocalWalletRef.current?.keypair.publicKey() ?? null)
+          : null;
     acknowledgedAddressRef.current = null;
     pendingLocalWalletRef.current = null;
     resolveConnect(acknowledged);
     setDialogOpen(false);
-  }, [clearLoginTimeout, discardPendingLocalWallet, resolveConnect]);
+  }, [clearLoginTimeout, resolveConnect]);
 
   const enterSample = useCallback(() => {
     const shouldNavigate = pathname !== "/";
@@ -252,14 +262,20 @@ export function WalletProvider({ networkPassphrase, children }: { networkPassphr
         if (loginGenerationRef.current !== generation) return;
         if (stageRef.current !== "working" && stageRef.current !== "preparing") return;
         loginGenerationRef.current += 1;
+        if (stageRef.current === "preparing" && pendingLocalWalletRef.current) {
+          // The wallet is already created and saved; only the test funds are late.
+          acknowledgedAddressRef.current = pendingLocalWalletRef.current.keypair.publicKey();
+          setDialogMessage("Entraste, pero la red está lenta y falta terminar de preparar la cuenta. Podés completarlo desde Empezar.");
+          setStage("partial");
+          return;
+        }
         acknowledgedAddressRef.current = null;
-        discardPendingLocalWallet();
         setDialogMessage(null);
         setDialogError("La red está tardando más de lo normal. No vamos a seguir esperando esta operación; podés reintentarla.");
         setStage("error");
       }, LOGIN_TIMEOUT_MS);
     },
-    [clearLoginTimeout, discardPendingLocalWallet],
+    [clearLoginTimeout],
   );
 
   const beginAttempt = useCallback(
@@ -380,7 +396,7 @@ export function WalletProvider({ networkPassphrase, children }: { networkPassphr
   const handleLoginPasskey = useCallback(async () => {
     const generation = beginAttempt("login-passkey", "Buscando tu cuenta con la passkey guardada…");
     try {
-      const wallet = await loginPasskeyWallet();
+      const wallet = await loginPasskeyWallet({ credentialId: loadKnownPasskey()?.credentialId });
       if (!attemptIsCurrent(generation)) {
         clearStoredWalletSession();
         return;
@@ -476,7 +492,8 @@ export function WalletProvider({ networkPassphrase, children }: { networkPassphr
           keypair = loadDeviceWallet()?.keypair ?? null;
         }
         if (!keypair && kind === "passkey") {
-          const wallet = await loginPasskeyWallet({ persist: false });
+          const stored = loadStoredWalletSession();
+          const wallet = await loginPasskeyWallet({ persist: false, credentialId: stored?.credentialId });
           if (addressRef.current && wallet.keypair.publicKey() !== addressRef.current) {
             throw new PasskeyWalletError("mismatch", "Esa passkey abrió otra cuenta.");
           }
@@ -517,6 +534,7 @@ export function WalletProvider({ networkPassphrase, children }: { networkPassphr
         progress={progress}
         prfSupport={prfSupport}
         forceDeviceFallback={forceDeviceFallback}
+        knownAccount={knownAccount}
         onClose={closeDialog}
         onRetry={retryLoginAction}
         onCreatePasskey={() => void handleCreatePasskey()}
