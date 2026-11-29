@@ -6,7 +6,7 @@
 
 | Tipo | Con quién | Resultado |
 |---|---|---|
-| Entrevista | 1 artista plástica de Salta, que expuso en la Casa de la Cultura de Salta y vende en su taller | Confirmó el problema con casos propios y reveló un segundo problema |
+| Entrevista | Marita Rhul, peluquera y pintora; expuso en la Casa de la Cultura de Salta y vende en su taller | Confirmó el problema con casos propios y reveló un segundo problema |
 | Prueba de la app | 2 personas externas, sin participación en el desarrollo | 2 de 2 entraron con su huella y ofertaron sin ayuda del equipo |
 
 ## Lo que confirmamos
