@@ -87,12 +87,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <div className="contenedor flex flex-col gap-6 py-10 text-sm text-tinta-2 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="font-serif text-[1.65rem] text-tinta">
-                  Artemi <span className="text-malbec">/</span> Mendoza
+                  Artemi <span className="text-malbec">/</span> <T>Arte en vivo</T>
                 </p>
-                <p className="mt-2 text-piedra"><T>Arte en Mendoza · Sin Coordenadas, Argentina</T></p>
+                <p className="mt-2 text-piedra"><T>El que gana, ya pagó. · Sin Coordenadas, Argentina</T></p>
               </div>
               <div className="flex flex-col gap-1 sm:items-end">
-                <span className="etiqueta"><T>Stellar Testnet · USDC de prueba</T></span>
+                <span className="etiqueta"><T>Red de prueba de Stellar · USDC de prueba</T></span>
                 <Link href="/admin" className="text-xs text-tinta-2 underline decoration-tinta/30 underline-offset-4 hover:text-malbec">
                   <T>Acceso del espacio</T>
                 </Link>

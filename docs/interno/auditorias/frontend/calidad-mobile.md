@@ -21,7 +21,7 @@ La base técnica está sana; la fase de mejora puede concentrarse en jerarquía 
 
 ### Capturas
 
-Todas las capturas están en `audits/frontend/screens/` y fueron tomadas con Chromium headless después de esperar hidratación/red; el chrome de desarrollo de Next se ocultó solo para la foto.
+Todas las capturas están en `docs/interno/auditorias/frontend/screens/` y fueron tomadas con Chromium headless después de esperar hidratación/red; el chrome de desarrollo de Next se ocultó solo para la foto.
 
 | Captura | Observación visual |
 |---|---|

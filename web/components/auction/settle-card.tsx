@@ -28,7 +28,7 @@ export function SettleCard({ auction, events, onRefresh }: { auction: AuctionSta
   async function handleSettle() {
     if (busy) return;
     setBusy(true);
-    setTransaction({ state: "working", message: address ? "Preparando la liquidación…" : "Conectá tu wallet…" });
+    setTransaction({ state: "working", message: address ? "Preparando la liquidación…" : "Entrando a tu cuenta…" });
     try {
       const source = address ?? (await connect());
       if (!source) {
@@ -36,13 +36,13 @@ export function SettleCard({ auction, events, onRefresh }: { auction: AuctionSta
         return;
       }
       const signWithProgress: typeof signTransaction = async (xdr, opts) => {
-        setTransaction({ state: "working", message: "Confirmá en tu wallet…" });
+        setTransaction({ state: "working", message: "Confirmá la operación…" });
         const signed = await signTransaction(xdr, opts);
         setTransaction({ state: "working", message: "Enviando a la red…" });
         return signed;
       };
       const result = await settleAuction({ auctionId: auction.id, source, signTransaction: signWithProgress });
-      setTransaction({ state: "success", message: "La subasta quedó liquidada y el reparto se hizo en la misma transacción.", hash: result.hash });
+      setTransaction({ state: "success", message: "La subasta quedó liquidada y el reparto se hizo en la misma transacción.", hash: result.hash, linkLabel: "Ver el reparto en la cadena" });
       onRefresh();
     } catch (cause) {
       setTransaction({ state: "error", message: toFriendlyError(cause).message });
@@ -138,7 +138,7 @@ export function SettleCard({ auction, events, onRefresh }: { auction: AuctionSta
           rel="noreferrer"
           className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-malbec underline decoration-malbec/30 underline-offset-4 transition-colors hover:text-malbec-2"
         >
-          <T>Ver la liquidación en el explorador</T>
+          <T>Ver el reparto en la cadena</T>
         </a>
       )}
       {transaction.state !== "idle" && (

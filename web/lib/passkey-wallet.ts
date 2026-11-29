@@ -328,7 +328,7 @@ export function signWithLocalKeypair(
 ): { signedTxXdr: string; signerAddress: string } {
   const networkPassphrase = opts?.networkPassphrase ?? expectedNetworkPassphrase;
   if (networkPassphrase !== expectedNetworkPassphrase) {
-    throw new Error("La transacción no es de Stellar Testnet; no la vamos a firmar.");
+    throw new Error("La operación no es de la red de prueba de Stellar; no la vamos a confirmar.");
   }
   const transaction = TransactionBuilder.fromXdr(xdr, networkPassphrase);
   transaction.sign(keypair);
@@ -339,7 +339,7 @@ export function passkeyErrorMessage(error: unknown): string {
   if (error instanceof PasskeyWalletError) {
     if (error.code === "cancelled") return "Cancelaste la huella o el PIN.";
     if (error.code === "unsupported") return "Tu navegador no soporta passkeys.";
-    if (error.code === "prf-unavailable") return "Este autenticador no soporta la extensión PRF necesaria para recuperar la misma wallet.";
+    if (error.code === "prf-unavailable") return "Este dispositivo no permite recuperar la misma cuenta con la huella. Probá con otro navegador o dispositivo.";
     if (error.code === "mismatch") return "Esa passkey abrió otra cuenta. Usá la passkey con la que entraste antes.";
   }
   return error instanceof Error && error.message ? error.message : "No pudimos usar la passkey.";

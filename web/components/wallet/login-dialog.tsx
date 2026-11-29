@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import { formatUsdc, shortAddress } from "@/lib/format";
 import type { PrfSupport } from "@/lib/passkey-wallet";
 import { useScrollLock } from "@/components/wallet/use-scroll-lock";
+import { UsdcExplainer } from "@/components/auction/usdc-explainer";
 
 export type LoginStage = "choice" | "working" | "preparing" | "success" | "partial" | "error";
 
@@ -424,6 +425,7 @@ export function LoginDialog({
             </div>
             {balance !== null && <p className="mt-3 text-sm text-tinta-2"><T>Saldo de prueba:</T> {formatUsdc(balance)} USDC</p>}
             <T>{message && <p className="mt-3 text-sm leading-relaxed text-tinta-2"><T>{message}</T></p>}</T>
+            <UsdcExplainer className="mt-4" />
             <button ref={successActionRef} type="button" onClick={onEnterSample} className={`${primaryButtonClass} mt-5`}>
               <T>Entrar a la muestra</T>
             </button>

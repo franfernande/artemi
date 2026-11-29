@@ -20,7 +20,7 @@ export function PendingRefund({ amount, onClaimed }: { amount: bigint; onClaimed
   async function handleClaim() {
     if (busy) return;
     setBusy(true);
-    setTransaction({ state: "working", message: address ? "Preparando el reclamo…" : "Conectá tu wallet…" });
+    setTransaction({ state: "working", message: address ? "Preparando el reclamo…" : "Entrando a tu cuenta…" });
     try {
       const bidder = address ?? (await connect());
       if (!bidder) {
@@ -28,7 +28,7 @@ export function PendingRefund({ amount, onClaimed }: { amount: bigint; onClaimed
         return;
       }
       const signWithProgress: typeof signTransaction = async (xdr, opts) => {
-        setTransaction({ state: "working", message: "Confirmá en tu wallet…" });
+        setTransaction({ state: "working", message: "Confirmá la operación…" });
         const signed = await signTransaction(xdr, opts);
         setTransaction({ state: "working", message: "Enviando a la red…" });
         return signed;
@@ -36,8 +36,9 @@ export function PendingRefund({ amount, onClaimed }: { amount: bigint; onClaimed
       const result = await claimRefund({ bidder, signTransaction: signWithProgress });
       setTransaction({
         state: "success",
-        message: `Tus ${formatUsdc(amount)} USDC volvieron a tu wallet.`,
+        message: `Tus ${formatUsdc(amount)} USDC volvieron a tu cuenta.`,
         hash: result.hash,
+        linkLabel: "Ver la devolución en la cadena",
       });
       onClaimed();
     } catch (cause) {

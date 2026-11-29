@@ -85,7 +85,7 @@ async function FichaArtista({ params }: { params: PageProps<"/artistas/[slug]">[
           <p className="mt-4 text-lg font-semibold leading-snug text-tinta sm:text-xl"><T>{disciplinaDe(artista)}</T></p>
           <T>{artista.origen && <p className="mt-1 text-sm leading-relaxed text-tinta-2 sm:text-base"><T>{artista.origen}</T></p>}</T>
           <p className="mt-4 max-w-[44ch] text-base leading-relaxed text-tinta sm:text-lg"><T>{artista.bio}</T></p>
-          <T>{artista.referencia && <a href={artista.referencia} className="sala-texto"><T>Leer más en Cultura Mendoza</T></a>}</T>
+          <T>{artista.referencia && <a href={artista.referencia} className="sala-texto"><T>Leer más en la fuente</T></a>}</T>
           <T>{artista.fuenteRetrato && artista.creditoRetrato && (
             <a href={artista.fuenteRetrato} className="mt-4 block text-xs text-tinta-2 underline underline-offset-4">
               <T>{artista.creditoRetrato}</T>

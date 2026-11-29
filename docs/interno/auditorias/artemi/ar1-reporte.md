@@ -8,7 +8,7 @@
 - `web/components/artistas/artista-utils.ts`
 - `web/components/artistas/artist-card.tsx`
 - `web/components/artistas/artist-work-card.tsx`
-- Capturas: `audits/artemi/ar1-artistas-{mobile,desktop,wide}.png` y `audits/artemi/ar1-artista-{mobile,desktop,wide}.png`
+- Capturas: `docs/interno/auditorias/artemi/ar1-artistas-{mobile,desktop,wide}.png` y `docs/interno/auditorias/artemi/ar1-artista-{mobile,desktop,wide}.png`
 
 ## Comparación punto por punto con `ref-artistas.png`
 

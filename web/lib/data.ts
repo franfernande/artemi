@@ -7,7 +7,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { z } from "zod";
 import { listKeys, readJson, writeJson } from "@/lib/store";
 
-// Shapes agreed in docs/plan.md: I2 (obras.json, owned by G3) and I3 (deploy.testnet.json, owned by G1).
+// Shapes agreed in docs/interno/plan.md: I2 (obras.json, owned by G3) and I3 (deploy.testnet.json, owned by G1).
 
 const contractId = z
   .string()
@@ -127,7 +127,7 @@ function loadJson<T>(schema: z.ZodType<T>, fileState: DataFileState): { data: T;
   const parsed = schema.safeParse(JSON.parse(fs.readFileSync(fileState.filePath, "utf-8")));
   if (!parsed.success) {
     const relative = path.relative(process.cwd(), fileState.filePath);
-    throw new Error(`${relative} no respeta el formato de docs/plan.md:
+    throw new Error(`${relative} no respeta el formato de docs/interno/plan.md:
 ${z.prettifyError(parsed.error)}`);
   }
   return { data: parsed.data, source: fileState.source };

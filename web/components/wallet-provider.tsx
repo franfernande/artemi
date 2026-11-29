@@ -455,11 +455,11 @@ export function WalletProvider({ networkPassphrase, children }: { networkPassphr
       setDialogOpen(true);
       if (isModalClosed(error)) {
         setDialogError(null);
-        setDialogMessage("Cerraste la wallet externa. Seguís sin entrar; podés elegir otra opción.");
+        setDialogMessage("Cerraste la billetera externa. Seguís sin entrar; podés elegir otra opción.");
         setStage("choice");
         return;
       }
-      setDialogError(error instanceof Error ? error.message : "No pudimos conectar la wallet externa.");
+      setDialogError(error instanceof Error ? error.message : "No pudimos conectar la billetera externa.");
       setStage("error");
     }
   }, [attemptIsCurrent, beginAttempt, clearLoginTimeout, networkPassphrase, resolveConnect]);

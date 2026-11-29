@@ -1,6 +1,6 @@
 # Plan de tareas — Artemi
 
-Plan de trabajo para el MVP descrito en el [README](../README.md). Todo en **Stellar Testnet**.
+Plan de trabajo para el MVP descrito en el [README](../../README.md). Todo en **Stellar Testnet**.
 
 Las tareas están separadas en **3 grupos**. Cada grupo es **dueño exclusivo** de sus carpetas y archivos: nadie de otro grupo los edita. Lo que un grupo necesita de otro está fijado en [Interfaces entre grupos](#interfaces-entre-grupos), así cada uno arranca sin esperar ni pisarse.
 
@@ -12,7 +12,7 @@ Las tareas están separadas en **3 grupos**. Cada grupo es **dueño exclusivo** 
 | **G2 — Web** | _(completar)_ | `web/` (excepto los archivos de G1 y G3 listados acá) | B1–B8 |
 | **G3 — Producto, contenido y entrega** | _(completar)_ | `docs/` (excepto este plan), `web/data/obras.json`, `web/public/obras/`, `README.md` | C1–C7 |
 
-Archivos compartidos (`docs/plan.md`, `AGENTS.md`, `.gitignore`): se cambian solo avisando al resto en el grupo.
+Archivos compartidos (`docs/interno/plan.md`, `AGENTS.md`, `.gitignore`): se cambian solo avisando al resto en el grupo.
 
 ## Reglas de trabajo
 
@@ -204,12 +204,12 @@ Dueño de `web/` (excepto `web/data/obras.json`, `web/public/obras/` y `web/data
 
 Dueño de `docs/` (excepto este plan), `web/data/obras.json`, `web/public/obras/`, `README.md`.
 
-- [ ] **C1. Validar el problema**: entrevistas con 2–3 artistas / rematadores de Mendoza sobre el impago del ganador → `docs/validacion.md` (citas y aprendizajes).
+- [ ] **C1. Validar el problema**: entrevistas con 2–3 artistas / rematadores de Mendoza sobre el impago del ganador → `docs/interno/validacion.md` (citas y aprendizajes).
 - [ ] **C2. Contenido de la muestra**: primero el placeholder de I2; después 3–5 obras reales con permiso de sus autores, fotos, datos, precio mínimo y reparto acordado. Avisar a G1 cuando cambie (hay que re-crear subastas).
 - [ ] **C3. QRs**: imprimir desde `/qr` y probar con celulares reales (Android e iOS).
-- [ ] **C4. Prueba con alguien de afuera** (requisito): escanea, hace onboarding y oferta. Documentar qué entendió, qué trabó y qué cambiamos en `docs/validacion.md`. Pasar los hallazgos a G1/G2.
-- [ ] **C5. Pitch**: problema → idea → demo → por qué Stellar (`docs/pitch.md` o slides).
-- [ ] **C6. Guion de demo y video**: QR → ofertar → otro postor supera → reembolso instantáneo → liquidación con reparto (`docs/demo.md`).
+- [ ] **C4. Prueba con alguien de afuera** (requisito): escanea, hace onboarding y oferta. Documentar qué entendió, qué trabó y qué cambiamos en `docs/interno/validacion.md`. Pasar los hallazgos a G1/G2.
+- [ ] **C5. Pitch**: problema → idea → demo → por qué Stellar (`PITCH.md` o slides).
+- [ ] **C6. Guion de demo y video**: QR → ofertar → otro postor supera → reembolso instantáneo → liquidación con reparto (`DEMO.md`).
 - [ ] **C7. Entrega en Apex**: repo, URL de la app, contract ID en Testnet, video y notas de validación. Actualizar el README con URL e IDs.
 
 ---

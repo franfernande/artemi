@@ -21,7 +21,7 @@ export function ContactForm({ id, values, error, disabled = false, onChange }: C
         <T>¿Cómo te contactamos si ganás?</T>
       </h3>
       <p className="mt-2 text-sm leading-relaxed text-tinta-2">
-        <T>El espacio usa estos datos solo para coordinar la entrega de la obra. No se publican. Se piden una sola vez por wallet.</T>
+        <T>El espacio usa estos datos solo para coordinar la entrega de la obra. No se publican. Se piden una sola vez por cuenta.</T>
       </p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <label className="text-sm font-medium text-tinta">
@@ -72,7 +72,7 @@ export function ContactForm({ id, values, error, disabled = false, onChange }: C
         </label>
       </div>
       <p className="mt-3 text-xs leading-relaxed text-tinta-2">
-        <T>Al guardar, tu wallet firma para confirmar que es tuya. Esa firma no mueve fondos.</T>
+        <T>Al guardar, confirmás desde tu cuenta que es tuya. Esa confirmación no mueve plata.</T>
       </p>
       {error && (
         <p role="alert" className="mt-3 rounded-sm border border-malbec/25 bg-malbec/10 px-3 py-2 text-sm text-malbec">

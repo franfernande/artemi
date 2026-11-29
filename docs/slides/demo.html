@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artemi · Placas del video del pitch</title>
+<style>
+  /* Mismas fuentes que el video (EB Garamond, Public Sans, Geist Mono · SIL OFL), servidas desde ./fonts: funciona offline. */
+  @font-face { font-family: "EB Garamond"; font-weight: 400; font-style: normal; src: url("fonts/EBGaramond-400.ttf") format("truetype"); }
+  @font-face { font-family: "EB Garamond"; font-weight: 500; font-style: normal; src: url("fonts/EBGaramond-500.ttf") format("truetype"); }
+  @font-face { font-family: "EB Garamond"; font-weight: 600; font-style: normal; src: url("fonts/EBGaramond-600.ttf") format("truetype"); }
+  @font-face { font-family: "EB Garamond"; font-weight: 400; font-style: italic; src: url("fonts/EBGaramond-400-italic.ttf") format("truetype"); }
+  @font-face { font-family: "EB Garamond"; font-weight: 500; font-style: italic; src: url("fonts/EBGaramond-500-italic.ttf") format("truetype"); }
+  @font-face { font-family: "EB Garamond"; font-weight: 600; font-style: italic; src: url("fonts/EBGaramond-600-italic.ttf") format("truetype"); }
+  @font-face { font-family: "Public Sans"; font-weight: 400; src: url("fonts/PublicSans-400.ttf") format("truetype"); }
+  @font-face { font-family: "Public Sans"; font-weight: 500; src: url("fonts/PublicSans-500.ttf") format("truetype"); }
+  @font-face { font-family: "Public Sans"; font-weight: 600; src: url("fonts/PublicSans-600.ttf") format("truetype"); }
+  @font-face { font-family: "Public Sans"; font-weight: 700; src: url("fonts/PublicSans-700.ttf") format("truetype"); }
+  @font-face { font-family: "Geist Mono"; font-weight: 400; src: url("fonts/GeistMono-400.ttf") format("truetype"); }
+  @font-face { font-family: "Geist Mono"; font-weight: 500; src: url("fonts/GeistMono-500.ttf") format("truetype"); }
+  @font-face { font-family: "Geist Mono"; font-weight: 600; src: url("fonts/GeistMono-600.ttf") format("truetype"); }
+
+  /* Paleta del video (artemidemo/src/theme.ts). */
+  :root {
+    --cal: #f5f2ea;
+    --cal-2: #e8e5da;
+    --papel: #fbf8f2;
+    --tinta: #292722;
+    --tinta-2: #4a443d;
+    --piedra: #69675f;
+    --linea: #d6cdbf;
+    --malbec: #701c39;
+    --malbec-2: #8f2a4c;
+    --rosa: #c25a7c;
+    --ocre: #805c28;
+    --ocre-claro: #d9b77e;
+    --exito: #435a4d;
+    --noche: #141210;
+    --serif: "EB Garamond", Georgia, serif;
+    --sans: "Public Sans", system-ui, sans-serif;
+    --mono: "Geist Mono", ui-monospace, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #0d0c0b; color: var(--tinta); overflow: hidden; }
+  body { font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+
+  /* ---------- escenario 16:9 ---------- */
+  .viewport { position: fixed; inset: 0; display: grid; place-items: center; }
+  .stage { position: relative; width: 1600px; height: 900px; transform-origin: center center; }
+  .slide {
+    position: absolute; inset: 0; overflow: hidden;
+    /* «sala»: luz cenital de galería sobre papel cal, como las escenas claras del video. */
+    background:
+      radial-gradient(1200px 600px at 50% -200px, rgba(255,255,255,.68), transparent 70%),
+      radial-gradient(ellipse 125% 100% at 50% 40%, transparent 55%, rgba(74,58,44,.16) 100%),
+      linear-gradient(180deg, var(--cal) 0%, var(--cal-2) 100%);
+    padding: 96px 112px 120px;
+    opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility .4s;
+  }
+  /* Grano de película, igual de sutil que en el video. */
+  .slide::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .07; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+  }
+  .slide.is-active { opacity: 1; visibility: visible; }
+  /* «noche de sala»: el escenario oscuro de las escenas de cadena y keynote. */
+  .slide.dark {
+    color: #f3ecdf;
+    background:
+      radial-gradient(900px 480px at 50% 0%, rgba(112,28,57,.24), transparent 72%),
+      radial-gradient(1000px 640px at 70% 30%, rgba(255,224,186,.10), transparent 70%),
+      radial-gradient(ellipse 120% 95% at 50% 42%, transparent 52%, rgba(8,7,6,.62) 100%),
+      linear-gradient(180deg, #211d19 0%, var(--noche) 100%);
+  }
+  .slide.dark::after { mix-blend-mode: screen; opacity: .05; filter: invert(1); }
+  .slide::before { content: ""; position: absolute; left: 0; right: 0; top: 54px; height: 1px; background: var(--linea); }
+  .slide.dark::before { background: rgba(243,236,223,.12); }
+  .sala { position: absolute; top: 22px; left: 112px; font: 600 13px/1 var(--sans); letter-spacing: .28em; text-transform: uppercase; color: var(--piedra); }
+  .sala b { font: italic 500 22px/1 var(--serif); letter-spacing: 0; color: var(--malbec); margin-right: 10px; text-transform: none; }
+  .dark .sala { color: #a59c8f; }
+  .dark .sala b { color: var(--rosa); }
+  .marca { position: absolute; top: 24px; right: 112px; font: 600 12px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--piedra); }
+  .dark .marca { color: #a59c8f; }
+  .slide.equipo { background: radial-gradient(1200px 600px at 50% -200px, rgba(255,255,255,.5), transparent 70%), linear-gradient(180deg, #ebe6da 0%, #e2dccf 100%); }
+  .slide.equipo .marca { color: var(--malbec); }
+
+  /* ---------- tipografía ---------- */
+  .kicker { font: 600 14px/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--malbec); margin-bottom: 24px; }
+  .dark .kicker { color: var(--rosa); }
+  h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -.03em; }
+  h1 { font-size: 112px; line-height: .92; }
+  h2 { font-size: 64px; line-height: .98; max-width: 1200px; }
+  h1 em, h2 em { font-style: italic; color: var(--malbec); }
+  .dark h1 em, .dark h2 em { color: var(--rosa); }
+  .regla { width: 120px; height: 4px; background: var(--malbec); margin: 30px 0 0; }
+  .dark .regla { background: var(--rosa); }
+  .lead { margin-top: 28px; font: 400 26px/1.38 var(--serif); color: var(--tinta-2); max-width: 820px; }
+  .dark .lead { color: #cfc6b8; }
+  .aviso-chico { margin-top: 18px; font-size: 15px; line-height: 1.45; color: var(--piedra); max-width: 640px; }
+  .dark .aviso-chico { color: #a59c8f; }
+
+  /* ---------- placa del video: texto a la izquierda, cuadro del MP4 final a la derecha ---------- */
+  .beat { display: grid; grid-template-columns: 450px 1fr; gap: 58px; height: 100%; align-items: center; }
+  .cuadros { position: relative; }
+  .cuadro { position: relative; margin: 0; }
+  .cuadro img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; background: #1b1714;
+    box-shadow: 0 0 0 1px rgba(41,39,34,.14), 0 3px 10px rgba(20,18,16,.14), 0 34px 70px -30px rgba(20,18,16,.55); }
+  .dark .cuadro img { box-shadow: 0 0 0 1px rgba(243,236,223,.12), 0 34px 80px -26px rgba(0,0,0,.8); }
+  .cuadro figcaption { margin-top: 14px; display: flex; justify-content: space-between; gap: 16px; font: 500 13px/1.3 var(--mono); color: var(--piedra); }
+  .dark .cuadro figcaption { color: #a59c8f; }
+  .cuadro figcaption b { font-weight: 600; color: var(--malbec); }
+  .dark .cuadro figcaption b { color: var(--rosa); }
+  /* Segundo momento de la misma placa: un cuadro más chico que se apoya sobre el principal. */
+  /* El cuadro chico va debajo del principal, a la derecha de la leyenda: nunca pisa el cuadro grande. */
+  .cuadro.inserto { width: 300px; margin: -22px 0 0 auto; }
+  .cuadro.inserto img { border-radius: 10px; box-shadow: 0 0 0 4px var(--papel), 0 30px 60px -20px rgba(20,18,16,.6); }
+  .dark .cuadro.inserto img { box-shadow: 0 0 0 4px #2a241f, 0 30px 60px -20px rgba(0,0,0,.85); }
+  .cuadro.inserto figcaption { display: none; }
+  .con-inserto .cuadro.principal { margin-bottom: 0; }
+
+  /* asiento de la cadena (hash real) bajo el texto */
+  .asiento { margin-top: 26px; border-top: 1px solid rgba(243,236,223,.14); padding-top: 16px; font: 500 14px/1.5 var(--mono); color: #cfc6b8; }
+  .asiento .op { display: flex; justify-content: space-between; gap: 12px; }
+  .asiento .op b { font-weight: 600; color: #f3ecdf; }
+  .asiento .op.in b { color: #9cc2a8; }
+  .asiento a { display: inline-block; margin-top: 8px; color: var(--rosa); text-decoration: none; border-bottom: 1px solid rgba(194,90,124,.45); }
+
+  /* por qué Stellar */
+  .ideas { margin-top: 26px; display: grid; gap: 16px; }
+  .idea { border-top: 2px solid var(--rosa); padding-top: 12px; }
+  .idea .k { font: 600 12px/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; color: var(--rosa); }
+  .idea p { margin-top: 6px; font: 400 19px/1.35 var(--serif); color: #cfc6b8; }
+  .contrato { position: absolute; left: 112px; right: 112px; bottom: 62px; font: 500 15px/1.4 var(--mono); color: #a59c8f; }
+  .contrato b { color: #f3ecdf; font-weight: 500; }
+
+  /* cierre */
+  .logo { height: 46px; display: block; margin-bottom: 30px; }
+  .url { margin-top: 30px; font: 500 30px/1.2 var(--serif); }
+
+  /* ---------- slides del equipo ---------- */
+  .dos-col { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 30px; }
+  .bloque h3 { font: 600 13px/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; color: var(--piedra); margin-bottom: 12px; }
+  .rol { display: grid; grid-template-columns: 130px 1fr; gap: 18px; padding: 10px 0; border-bottom: 1px solid var(--linea); font-size: 16px; line-height: 1.4; color: var(--tinta-2); }
+  .rol b { font: italic 500 23px/1.2 var(--serif); color: var(--tinta); }
+  code { font-family: var(--mono); font-size: .9em; }
+  .subasta { border-radius: 16px; padding: 14px 20px; margin-bottom: 12px; border: 1px solid var(--linea); background: var(--papel); }
+  .subasta.viva { border-left: 6px solid var(--exito); }
+  .subasta.cerrada { border-left: 6px solid var(--malbec); }
+  .subasta .estado { font: 600 12px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; }
+  .viva .estado { color: var(--exito); } .cerrada .estado { color: var(--malbec); }
+  .subasta h4 { font: 500 24px/1.15 var(--serif); margin: 8px 0 4px; }
+  .subasta p { font-size: 15px; line-height: 1.42; color: var(--tinta-2); }
+
+  /* línea de tiempo del video del pitch */
+  .linea-tiempo { position: absolute; left: 112px; right: 112px; bottom: 66px; }
+  .linea-tiempo .t { display: flex; justify-content: space-between; font: 600 12px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--piedra); margin-bottom: 10px; }
+  .linea-tiempo .t b { font: 600 13px/1 var(--mono); letter-spacing: 0; color: var(--malbec); text-transform: none; }
+  .barra-t { display: flex; height: 48px; border-radius: 10px; overflow: hidden; gap: 2px; }
+  .barra-t div { position: relative; background: #d8d0c2; padding: 6px 6px 0; font: 600 11px/1 var(--mono); color: var(--tinta); }
+  .barra-t div small { display: block; margin-top: 4px; font: 500 11px/1 var(--mono); color: var(--piedra); }
+  .barra-t div.a1, .barra-t div.a3, .barra-t div.a5 { background: #2a241f; color: #f3ecdf; }
+  .barra-t div.a1 small, .barra-t div.a3 small, .barra-t div.a5 small { color: #b5ab9d; }
+
+  .registro { margin-top: 24px; width: 100%; border-collapse: collapse; font-size: 18px; }
+  .registro th { text-align: left; font: 600 12px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--piedra); padding: 0 18px 12px 0; border-bottom: 1.5px solid var(--tinta); }
+  .registro td { padding: 13px 18px 13px 0; border-bottom: 1px solid var(--linea); vertical-align: top; color: var(--tinta-2); line-height: 1.38; }
+  .registro td:first-child { font: italic 500 24px/1.2 var(--serif); color: var(--malbec); width: 70px; }
+  .registro td.acto { color: var(--tinta); font-weight: 600; width: 320px; }
+  .registro a { font-family: var(--mono); font-size: 16px; color: var(--malbec); text-decoration: none; border-bottom: 1px solid rgba(112,28,57,.35); }
+  .respaldo { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .respaldo > div { padding: 14px 20px; border-left: 3px solid var(--malbec); border-radius: 0 14px 14px 0; background: rgba(112,28,57,.05); font: italic 400 20px/1.38 var(--serif); }
+  .respaldo > div.video { background: #2a241f; color: #f3ecdf; border-left-color: var(--rosa); font-style: normal; }
+  .respaldo .video b { display: block; font: 600 12px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--rosa); margin-bottom: 8px; }
+  .respaldo .video code { color: #fff; }
+
+  .checks { margin-top: 26px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .check { background: var(--papel); border: 1px solid var(--linea); border-radius: 18px; padding: 16px 20px; }
+  .check h4 { font: 500 25px/1.15 var(--serif); color: var(--tinta); margin-bottom: 8px; }
+  .check li { list-style: none; position: relative; padding-left: 18px; font-size: 14.5px; line-height: 1.42; color: var(--tinta-2); margin-top: 6px; }
+  .check li::before { content: ""; position: absolute; left: 0; top: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--malbec); }
+  .check.no li::before { background: var(--piedra); border-radius: 0; }
+
+  /* placas de lectura: lo que el video no mostró */
+  .fichas { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .fichas.cuatro { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .fichas.dos { grid-template-columns: 1fr 1fr; gap: 24px 26px; margin-top: 48px; }
+  .ficha { background: var(--papel); border: 1px solid var(--linea); border-top: 3px solid var(--malbec); border-radius: 18px; padding: 28px 30px 26px; box-shadow: 0 24px 50px -36px rgba(20,18,16,.45); }
+  .ficha .n { font: 600 14px/1.35 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--malbec); }
+  .ficha h4 { font: 500 44px/1.1 var(--serif); color: var(--tinta); margin: 12px 0 12px; }
+  .ficha p { font-size: 22px; line-height: 1.5; color: var(--tinta-2); margin-top: 10px; }
+  .ficha p b { color: var(--tinta); font-weight: 600; }
+  .ficha .pie { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--linea); font: italic 400 23px/1.4 var(--serif); color: var(--tinta); }
+  .fichas.dos .ficha p { font-size: 23px; }
+  .fichas.cuatro .ficha p { font-size: 20px; }
+  .fichas.cuatro .ficha .pie { font-size: 21px; }
+  .fichas.mercado { margin-top: 44px; }
+  .fichas.mercado .ficha h4 { font: 500 58px/1 var(--serif); letter-spacing: -.01em; margin: 14px 0 10px; }
+  .fichas.ruta { margin-top: 36px; gap: 18px; }
+  .fichas.ruta .ficha { padding: 22px 26px 20px; }
+  .fichas.ruta .ficha h4 { font-size: 32px; margin: 8px 0 6px; }
+  .fichas.ruta .ficha p { font-size: 19px; line-height: 1.42; margin-top: 6px; }
+  .fichas.ruta .ficha .pie { font-size: 19px; margin-top: 10px; padding-top: 10px; }
+  .versus { margin-top: 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .lado { border-radius: 18px; padding: 34px 36px 30px; }
+  .lado.sin { border: 1px dashed rgba(243,236,223,.28); background: rgba(255,255,255,.02); }
+  .lado.con { border: 1px solid rgba(194,90,124,.55); border-top: 4px solid var(--rosa); background: rgba(112,28,57,.22); }
+  .lado .k { font: 600 14px/1.3 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: #a59c8f; margin-bottom: 14px; }
+  .lado.con .k { color: var(--rosa); }
+  .lado li { list-style: none; position: relative; padding: 16px 0 16px 28px; border-top: 1px solid rgba(243,236,223,.1); font: 400 29px/1.4 var(--serif); color: #cfc6b8; }
+  .lado li:first-child { border-top: 0; }
+  .lado li::before { content: "–"; position: absolute; left: 0; color: #8d8478; }
+  .lado.con li::before { content: "✓"; color: #9cc2a8; }
+  .lado li b { color: #f3ecdf; font-weight: 500; }
+  .aviso-chico.ancho { font-size: 17px; }
+  #verifica .registro { font-size: 21px; margin-top: 34px; } #verifica .registro td { padding: 18px 18px 18px 0; } #verifica .registro a { font-size: 19px; } #verifica .respaldo { margin-top: 34px; } #verifica .respaldo > div { font-size: 22px; }
+  .aviso-chico.ancho { max-width: none; margin-top: 22px; }
+
+  .folio { position: absolute; bottom: 24px; left: 112px; right: 112px; display: flex; justify-content: space-between; font: 600 12px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--piedra); }
+  .dark .folio { color: #8d8478; }
+
+  /* ---------- controles y notas ---------- */
+  .ui { position: fixed; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 5; transition: opacity .6s ease; }
+  .ui .bar { height: 3px; background: rgba(0,0,0,.06); }
+  .ui .bar i { display: block; height: 100%; width: 0; background: var(--rosa); transition: width .35s ease; }
+  .ui .hint { position: fixed; left: 50%; transform: translateX(-50%); white-space: nowrap; bottom: 14px; padding: 8px 12px; border-radius: 8px; background: rgba(20,18,16,.82); color: #e9e1d4; font: 500 12px/1 var(--sans); letter-spacing: .06em; }
+  .ui.quiet { opacity: 0; }
+  .notes { display: none; }
+  .notes-panel {
+    position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); width: min(1100px, 92vw); max-height: 46vh; overflow: auto;
+    background: rgba(20,18,16,.96); color: #efe8dc; border: 1px solid #3a332d; border-radius: 14px; padding: 20px 26px; z-index: 6;
+    font: 400 19px/1.5 var(--serif); display: none; box-shadow: 0 20px 60px rgba(0,0,0,.5);
+  }
+  .notes-panel.on { display: block; }
+  .notes-panel p + p { margin-top: 10px; }
+  .notes-panel b { color: var(--ocre-claro); font-weight: 600; }
+  .notes-panel .lbl { font: 600 11px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--ocre-claro); margin-bottom: 12px; }
+
+  @page { size: 1600px 900px; margin: 0; }
+  @media print {
+    html, body { overflow: visible; height: auto; background: #fff; }
+    .viewport { position: static; display: block; }
+    .stage { transform: none !important; width: 1600px; height: auto; }
+    .slide { position: relative; opacity: 1; visibility: visible; width: 1600px; height: 900px; page-break-after: always; break-after: page; transition: none; }
+    .ui, .notes-panel { display: none !important; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+  @media (prefers-reduced-motion: reduce) { .slide, .ui { transition: none; } }
+  /* IX · modelo de negocio: barras de comisión y caso real. */
+  .modelo .beat { grid-template-columns: 470px 1fr; gap: 56px; }
+  .modelo h2 { font-size: 60px; }
+  .modelo .lead { font-size: 24px; margin-top: 24px; }
+  .modelo .extras { margin-top: 22px; border-top: 1px solid var(--linea); padding-top: 14px; font-size: 16px; line-height: 1.45; color: var(--tinta-2); }
+  .modelo .extras p + p { margin-top: 6px; }
+  .modelo .extras b { color: var(--tinta); }
+  .barras { border: 1px solid var(--linea); border-radius: 14px; background: rgba(255,255,255,.45); padding: 26px 30px 20px; }
+  .barras .t { font: 600 12px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--piedra); margin-bottom: 20px; }
+  .barra { display: grid; grid-template-columns: 250px 1fr; gap: 18px; align-items: center; padding: 11px 0; }
+  .barra .q { font-size: 16px; line-height: 1.3; color: var(--tinta-2); }
+  .barra .q b { display: block; font-size: 18px; color: var(--tinta); }
+  .barra .pista { position: relative; height: 46px; border-radius: 6px; background: repeating-linear-gradient(90deg, transparent 0 calc(20% - 1px), var(--linea) calc(20% - 1px) 20%); }
+  .barra .v { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; display: flex; align-items: center; justify-content: flex-end; padding-right: 12px; font: 500 30px/1 var(--serif); color: #fff; white-space: nowrap; }
+  .barra .v.fuera { justify-content: flex-start; padding: 0; }
+  .barra .v.fuera span { position: absolute; left: calc(100% + 12px); color: var(--malbec); font-weight: 600; }
+  .barra.artemi .v { background: var(--malbec); }
+  .barra.casa .v { background: linear-gradient(90deg, var(--ocre) 0 96.4%, var(--ocre-claro) 96.4% 100%); }
+  .barra.galeria .v { background: var(--piedra); }
+  .barras .escala { display: grid; grid-template-columns: 250px 1fr; gap: 18px; font: 500 12px/1 var(--mono); color: var(--piedra); margin-top: 4px; }
+  .barras .escala div { display: flex; justify-content: space-between; }
+  .barras .nota { margin-top: 14px; font-size: 13px; line-height: 1.4; color: var(--piedra); }
+  .caso { display: grid; grid-template-columns: 1fr 236px; gap: 22px; align-items: center; margin-top: 18px; }
+  .caso .k { font: 600 12px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--malbec); margin-bottom: 10px; }
+  .caso .fila { display: flex; justify-content: space-between; gap: 12px; font: 500 15px/1.6 var(--mono); color: var(--tinta-2); border-bottom: 1px dotted var(--linea); }
+  .caso .fila b { color: var(--tinta); font-weight: 600; }
+  .caso .fila.artemi b { color: var(--malbec); }
+  .caso a { color: var(--malbec); text-decoration: none; border-bottom: 1px solid rgba(112,28,57,.35); }
+  .caso .cuadro img { border-radius: 10px; }
+  .caso .cuadro figcaption { margin-top: 8px; font-size: 11px; }
+</style>
+</head>
+<body>
+<div class="viewport">
+<main class="stage" id="stage">
+
+  <!-- Placas I–XII: un cuadro del MP4 del pitch (artemi-pitch-v3.mp4, 1:48). Tiempos = tiempos.ts. XIII–XVIII: lo que el video no llegó a decir. -->
+
+  <!-- I · ESCENAS 1–2 · EL PROBLEMA -->
+  <section class="slide dark" aria-label="Escenas 1 y 2: remates sin pago">
+    <div class="sala"><b>I</b>Acto I · 0:00 – 0:14</div>
+    <div class="marca">El problema</div>
+    <div class="beat">
+      <div>
+        <p class="kicker">Por Instagram o a mano alzada</p>
+        <h2>El ganador <em>que no paga.</em></h2>
+        <div class="regla"></div>
+        <p class="lead">La promesa de compra no vale nada; solo vale la plata en la cuenta.</p>
+        <p class="aviso-chico">Posteo, chat y público ilustrados: sin cuentas ni marcas reales.</p>
+      </div>
+      <div class="cuadros con-inserto">
+        <figure class="cuadro principal"><img src="img/e02.jpg" alt="Escena 2: la promesa de compra tachada contra la plata en la cuenta"><figcaption><span><b>E02</b> · 0:03.8 – 0:13.7 · E01 · 0:00 – 0:03.8</span></figcaption></figure>
+        <figure class="cuadro inserto"><img src="img/e01.jpg" alt="Escena 1: la sala con el público levantando la mano"><figcaption></figcaption></figure>
+      </div>
+    </div>
+    <div class="folio"><span>Artemi · Placas del video</span><span class="n-folio"></span></div>
+    <aside class="notes">
+      <p><b>Escena 1 · 0:00–0:03.8 · Voz:</b> «Muchos remates de arte se hacen por Instagram o a mano alzada.»</p>
+      <p><b>Escena 2 · 0:03.8–0:13.7 · Voz:</b> «Después, quien gana no siempre paga: el artista o el taller queda persiguiendo una transferencia. La promesa de compra no vale nada; solo vale la plata en la cuenta.»</p>
+      <p><b>En el video:</b> posteo con comentarios que pujan y la sala a mano alzada; después el chat en <i>visto</i>, el calendario que avanza y la promesa tachada («No vale nada») contra la plata en la cuenta.</p>
+    </aside>
+  </section>
+
+  <!-- II · ESCENA 3 · VARIOS INTERESADOS -->
+  <section class="slide dark" aria-label="Escena 3: varios interesados">
+    <div class="sala"><b>II</b>Acto I · 0:14 – 0:22</div>
+    <div class="marca">El problema</div>
+    <div class="beat">
+      <div>
+        <p class="kicker">Varios interesados</p>
+        <h2>¿A quién <em>se la vendo?</em></h2>
+        <div class="regla"></div>
+        <p class="lead">La artista queda en el medio: decidir a quién vender o negociar uno por uno.</p>
+      </div>
+      <div class="cuadros">
+        <figure class="cuadro"><img src="img/e03.jpg" alt="Escena 3: la obra en la sala con mensajes de varios interesados y la artista en el medio"><figcaption><span><b>E03</b> · 0:13.7 – 0:22.4</span><span>mensajes ilustrados</span></figcaption></figure>
+      </div>
+    </div>
+    <div class="folio"><span>Artemi · Placas del video</span><span class="n-folio"></span></div>
+    <aside class="notes">
+      <p><b>Escena 3 · 0:13.7–0:22.4 · Voz:</b> «Además, cuando una obra está en exposición puede tener varios interesados: queda en manos del artista decidir a quién vender, o negociar y elegir al mejor postor.»</p>
+      <p><b>En pantalla:</b> «¿Me la reservás?», «¿Sigue disponible?», «¿Hacés precio?», «Yo pago más» alrededor de la obra; la artista en el medio.</p>
+    </aside>
+  </section>
+
+  <!-- III · ESCENA 4 · PARA QUIÉN -->
+  <section class="slide" aria-label="Escena 4: para quién es">
+    <div class="sala"><b>III</b>Acto I · 0:22 – 0:27</div>
+    <div class="marca">Para quién</div>
+    <div class="beat">
+      <div>
+        <p class="kicker">Para quién es</p>
+        <h2>Artistas, talleres <em>y espacios culturales.</em></h2>
+        <div class="regla"></div>
+        <p class="lead">Para quienes venden obras durante una muestra.</p>
+      </div>
+      <div class="cuadros">
+        <figure class="cuadro"><img src="img/e04.jpg" alt="Escena 4: tres tarjetas, artistas, talleres y espacios culturales"><figcaption><span><b>E04</b> · 0:22.4 – 0:26.8</span><span>tres públicos</span></figcaption></figure>
+      </div>
+    </div>
+    <div class="folio"><span>Artemi · Placas del video</span><span class="n-folio"></span></div>
+    <aside class="notes">
+      <p><b>Escena 4 · 0:22.4–0:26.8 · Voz:</b> «Es para artistas, talleres y espacios culturales que venden obras durante una muestra.»</p>
+    </aside>
+  </section>
+
+  <!-- IV · ESCENAS 5–6 · QR Y CELULAR -->
+  <section class="slide" aria-label="Escenas 5 y 6: el QR y el celular">
+    <div class="sala"><b>IV</b>Acto II · 0:27 – 0:37</div>
+    <div class="marca">La solución</div>
+    <div class="beat">
+      <div>
+        <p class="kicker">Por eso hicimos Artemi</p>
+        <h2>Cada obra, <em>su QR y su subasta.</em></h2>
+        <div class="regla"></div>
+        <p class="lead">Lo escaneás y ofertás desde el celular, sin instalar nada. Entrás con tu huella y la cuenta se crea sola.</p>
+      </div>
+      <div class="cuadros con-inserto">
+        <figure class="cuadro principal"><img src="img/e05.jpg" alt="Escena 5: la cartela del Retrato de Víctor Torrini con su QR"><figcaption><span><b>E05</b> · 0:26.8 – 0:31.1 · E06 · 0:31.1 – 0:36.8</span></figcaption></figure>
+        <figure class="cuadro inserto"><img src="img/e06.jpg" alt="Escena 6: el celular escanea el QR y se entra con la huella"><figcaption></figcaption></figure>
+      </div>
+    </div>
+    <div class="folio"><span>Artemi · Placas del video</span><span class="n-folio"></span></div>
+    <aside class="notes">
+      <p><b>Escena 5 · 0:26.8–0:31.1 · Voz:</b> «Por eso hicimos Artemi. Cada obra tiene un QR y su propia subasta.»</p>
+      <p><b>Escena 6 · 0:31.1–0:36.8 · Voz:</b> «Lo escaneás y ofertás desde el celular, sin instalar nada. Entrás con tu huella y la cuenta se crea sola.»</p>
+      <p><b>Textos de la app en pantalla:</b> «Precio base 50 USDC» · «Mínima actual: 50 USDC» · «Conectar y ofertar». La obra es el <i>Retrato de Víctor Torrini</i> (Fader, 1913), reproducción en dominio público.</p>
+    </aside>
+  </section>
+
+  <!-- V · ESCENA 7 · OFERTAR ES DEPOSITAR -->
+  <section class="slide dark" aria-label="Escena 7: ofertar es depositar">
+    <div class="sala"><b>V</b>Acto II · 0:37 – 0:44</div>
+    <div class="marca">La clave</div>
+    <div class="beat">
+      <div>
+        <p class="kicker">La clave</p>
+        <h2>Ofertar es depositar, <em>no prometer.</em></h2>
+        <div class="regla"></div>
+        <p class="lead">Si te superan, tu plata vuelve al instante.</p>
+      </div>
+      <div class="cuadros con-inserto">
+        <figure class="cuadro principal"><img src="img/e07.jpg" alt="Escena 7: depositar en grande y prometer tachado"><figcaption><span><b>E07</b> · 0:36.8 – 0:43.8</span></figcaption></figure>
+        <figure class="cuadro inserto"><img src="img/e07b.jpg" alt="Escena 7: si te superan, la plata vuelve a tu cuenta"><figcaption></figcaption></figure>
+      </div>
+    </div>
+    <div class="folio"><span>Artemi · Placas del video</span><span class="n-folio"></span></div>
+    <aside class="notes">
+      <p><b>Escena 7 · 0:36.8–0:43.8 · Voz:</b> «La clave: en Artemi, ofertar es depositar, no prometer. Si te superan, tu plata vuelve al instante.»</p>
+    </aside>
+  </section>
+
+  <!-- VI · ESCENA 8 · PARA LA ARTISTA -->
+  <section class="slide" aria-label="Escena 8: para la artista">
+    <div class="sala"><b>VI</b>Acto II · 0:44 – 0:49</div>
+    <div class="marca">Para la artista</div>
+    <div class="beat">
+      <div>
+        <p class="kicker">Para la artista</p>
+        <h2>Ya está paga, <em>al mejor precio.</em></h2>
+        <div class="regla"></div>
+        <p class="lead">La oferta ganadora ya está depositada, y la puja la llevó de 50 a 55 USDC.</p>
+      </div>
+      <div class="cuadros">
+        <figure class="cuadro"><img src="img/e08.jpg" alt="Escena 8: la oferta ganadora ya está paga y la puja de 50 a 55 USDC"><figcaption><span><b>E08</b> · 0:43.8 – 0:49.2</span><span>50 → 55 USDC</span></figcaption></figure>
+      </div>
+    </div>
+    <div class="folio"><span>Artemi · Placas del video</span><span class="n-folio"></span></div>
+    <aside class="notes">
+      <p><b>Escena 8 · 0:43.8–0:49.2 · Voz:</b> «Con Artemi, para la artista, la oferta ganadora ya está paga, y además la vendió al mejor precio.»</p>
+    </aside>
+  </section>
+
+  <!-- VII · ESCENAS 9–10 · CASO REAL -->
+  <section class="slide dark" aria-label="Escenas 9 y 10: un caso real">
+    <div class="sala"><b>VII</b>Acto III · 0:49 – 1:02</div>
+    <div class="marca">Un caso real</div>
+    <div class="beat">
+      <div>
+        <p class="kicker">Stellar Testnet · subasta 5</p>
+        <h2>Una sola <em>transacción.</em></h2>
+        <div class="asiento">
+          <div class="op"><span>GBQB…RDNL → contrato · Lucía</span><b>50 USDC</b></div>
+          <div class="op"><span>GADR…23JB → contrato · Martín</span><b>55 USDC</b></div>
+          <div class="op in"><span>contrato → GBQB…RDNL · devolución</span><b>50 USDC</b></div>
+          <a href="https://stellar.expert/explorer/testnet/tx/de35d34722ac8f63cd1faa478c98986c7672f1f16f3146cbdcdaabe330bf7ded">tx de35d347…bf7ded · oferta y devolución juntas ↗</a>
+        </div>
+      </div>
+      <div class="cuadros con-inserto">
+        <figure class="cuadro principal"><img src="img/e10.jpg" alt="Escena 10: el explorador con 55 USDC al contrato y 50 USDC de vuelta a Lucía en la misma transacción"><figcaption><span><b>E10</b> · 0:55.7 – 1:01.7 · E09 · 0:49.2 – 0:55.7</span></figcaption></figure>
+        <figure class="cuadro inserto"><img src="img/e09.jpg" alt="Escena 9: Lucía en la sala oferta 50 USDC desde el celular"><figcaption></figcaption></figure>
+      </div>
+    </div>
+    <div class="folio"><span>Artemi · Placas del video</span><span class="n-folio"></span></div>
+    <aside class="notes">
+      <p><b>Escena 9 · 0:49.2–0:55.7 · Voz:</b> «Un caso real en la red de prueba: Lucía escanea el QR y ofrece 50 dólares, que quedan depositados.»</p>
+      <p><b>Escena 10 · 0:55.7–1:01.7 · Voz:</b> «Martín, desde su casa, ofrece 55, y en esa misma transacción a Lucía le vuelven sus 50.»</p>
+      <p>Subasta 5 (28/11/2026, por CLI con cuentas de prueba): oferta de 50 <a href="https://stellar.expert/explorer/testnet/tx/ad25c955e2758b932eb742cab149f33977367e2fba9caf0fee274e65652592c3"><code>ad25c955…2592c3</code></a>; oferta de 55 con devolución de 50 en la misma tx <a href="https://stellar.expert/explorer/testnet/tx/de35d34722ac8f63cd1faa478c98986c7672f1f16f3146cbdcdaabe330bf7ded"><code>de35d347…bf7ded</code></a>. Lucía y Martín son ilustraciones; en la UI, solo direcciones cortas.</p>
+    </aside>
+  </section>
+
+  <!-- VIII · ESCENA 11 · REPARTO -->
+  <section class="slide dark" aria-label="Escena 11: el contrato reparte solo">
+    <div class="sala"><b>VIII</b>Acto III · 1:02 – 1:09</div>
+    <div class="marca">El cierre</div>
+    <div class="beat">
+      <div>
+        <p class="kicker">Obra vendida</p>
+        <h2>El contrato <em>reparte solo.</em></h2>
+        <div class="asiento">
+          <div class="op in"><span>artista · 80 % · GCWN…UMTF</span><b>44 USDC</b></div>
+          <div class="op in"><span>espacio · 20 % · GAWD…WYOQ</span><b>11 USDC</b></div>
+          <a href="https://stellar.expert/explorer/testnet/tx/040ae1679a2f9b6a0f5a0995cec681a33167a89a103ca63ac9ad6f8a22d22685">tx 040ae167…d22685 · liquidación ↗</a>
+        </div>
+        <p class="aviso-chico">Todo verificable en la cadena: ledger 5.969.792.</p>
+      </div>
+      <div class="cuadros">
+        <figure class="cuadro"><img src="img/e11.jpg" alt="Escena 11: Obra vendida, reparto 44 y 11 USDC y la liquidación verificable"><figcaption><span><b>E11</b> · 1:01.7 – 1:08.7</span><span>liquidación real</span></figcaption></figure>
+      </div>
+    </div>
+    <div class="folio"><span>Artemi · Placas del video</span><span class="n-folio"></span></div>
+    <aside class="notes">
+      <p><b>Escena 11 · 1:01.7–1:08.7 · Voz:</b> «Al cierre, el contrato reparte solo: 44 para la artista, 11 para el espacio. Todo verificable en la cadena.»</p>
+      <p>Tx real <a href="https://stellar.expert/explorer/testnet/tx/040ae1679a2f9b6a0f5a0995cec681a33167a89a103ca63ac9ad6f8a22d22685"><code>040ae167…d22685</code></a> (subasta 5): 44 USDC a la artista <code>GCWN…UMTF</code> y 11 al espacio <code>GAWD…WYOQ</code>.</p>
+    </aside>
+  </section>
+
+  <!-- IX · ESCENA 12 · MODELO DE NEGOCIO -->
+  <section class="slide modelo" aria-label="Escena 12: modelo de negocio">
+    <div class="sala"><b>IX</b>Acto IV · 1:09 – 1:22</div>
+    <div class="marca">Modelo de negocio</div>
+    <div class="beat">
+      <div>
+        <p class="kicker">Modelo de negocio</p>
+        <h2>Cómo gana Artemi: <em>10 % solo si la obra se vende.</em></h2>
+        <div class="regla"></div>
+        <p class="lead">Lo paga el espacio u organizador como servicio de software, fuera del contrato. El contrato reparte solo entre artista y espacio: Artemi no guarda fondos.</p>
+        <div class="extras">
+          <p><b>Plan para organizadores recurrentes:</b> fundaciones, ferias y bodegas que rematan seguido.</p>
+          <p><b>Regalía de reventa:</b> trabajo a futuro, hoy no está en el contrato.</p>
+          <p>Es la propuesta comercial: la demo, en red de prueba, no cobra nada.</p>
+        </div>
+      </div>
+      <div>
+        <div class="barras" role="img" aria-label="Comisión por obra vendida: Artemi 10 %, prima del comprador de una gran casa de subastas 27 a 28 %, galería 50 % habitual">
+          <div class="t">Lo que se queda el intermediario por obra vendida</div>
+          <div class="barra artemi"><div class="q"><b>Artemi</b>solo si se vende</div><div class="pista"><div class="v fuera" style="width:20%"><span>10 %</span></div></div></div>
+          <div class="barra casa"><div class="q"><b>Gran casa de subastas</b>prima del comprador (Sotheby's)</div><div class="pista"><div class="v" style="width:56%">27–28 %</div></div></div>
+          <div class="barra galeria"><div class="q"><b>Galería</b>lo habitual</div><div class="pista"><div class="v" style="width:100%">50 %</div></div></div>
+          <div class="escala"><span></span><div><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50 %</span></div></div>
+          <p class="nota">La prima de la casa se suma a lo que paga el comprador; el 50 % de la galería y el 10 % de Artemi salen del precio de venta.</p>
+        </div>
+        <div class="caso">
+          <div>
+            <div class="k">Caso real · subasta 5 · red de prueba</div>
+            <div class="fila"><span>Venta</span><b>55 USDC</b></div>
+            <div class="fila"><span>Artista · 80 %</span><b>44 USDC</b></div>
+            <div class="fila"><span>Espacio · 20 %</span><b>11 USDC</b></div>
+            <div class="fila artemi"><span>Artemi cobraría (10 %)</span><b>5,50 USDC</b></div>
+            <div class="fila"><span>Costo de red del reparto</span><b>0,001152 XLM</b></div>
+            <a href="https://stellar.expert/explorer/testnet/tx/040ae1679a2f9b6a0f5a0995cec681a33167a89a103ca63ac9ad6f8a22d22685" style="display:inline-block;margin-top:8px;font:500 13px/1.3 var(--mono)">tx 040ae167…d22685 ↗</a>
+          </div>
+          <figure class="cuadro"><img src="img/e12.jpg" alt="Escena 12: comisión chica, plan para organizadores y regalía de reventa"><figcaption><span><b>E12</b> · 1:08.7 – 1:21.7</span></figcaption></figure>
+        </div>
+      </div>
+    </div>
+    <div class="folio"><span>Artemi · Placas del video</span><span class="n-folio"></span></div>
+    <aside class="notes">
+      <p><b>Escena 12 · 1:08.7–1:21.7 · Voz:</b> «Artemi gana con una comisión chica solo cuando la obra se vende; con un plan para quienes organizan remates repetidamente, como fundaciones, ferias y bodegas; y con una regalía de reventa: si la obra se revende, la artista vuelve a cobrar.»</p>
+      <p><b>Comisión de Artemi:</b> 10 % solo si la obra se vende, cobrado al espacio u organizador como servicio de software, fuera del contrato. Es la propuesta comercial; la demo en Testnet no cobra nada. El contrato reparte solo entre artista y espacio y Artemi no custodia fondos (MARCO-LEGAL.md).</p>
+      <p><b>Caso real, subasta 5 (Testnet):</b> venta de 55 USDC, liquidación 44 USDC a la artista y 11 al espacio, tx <a href="https://stellar.expert/explorer/testnet/tx/040ae1679a2f9b6a0f5a0995cec681a33167a89a103ca63ac9ad6f8a22d22685"><code>040ae167…d22685</code></a>. Con el 10 %, Artemi cobraría 5,50 USDC (55 × 0,10), aparte del contrato. Costo de red de la liquidación: <code>feeCharged</code> 11520 stroops = 0,001152 XLM, ledger 5.969.792 (misma fuente que la placa de Stellar).</p>
+      <p><b>Gran casa de subastas, 27–28 %:</b> prima del comprador de Sotheby's: 27 % hasta USD 1 M en 2025; 28 % hasta USD 2 M desde febrero de 2026. The Art Newspaper (17/2/2026): https://www.theartnewspaper.com/2026/02/17/sothebys-adjusts-buyers-premiums-fee-structures-securitisation · Antiques Trade Gazette: https://www.antiquestradegazette.com/news/2026/sotheby-s-raises-buyer-s-premium-to-28-at-the-lower-tier/ — la prima se suma al martillo y la paga el comprador.</p>
+      <p><b>Galería, 50 %:</b> lo habitual es que la galería se quede con la mitad de la venta. La Gaceta: https://www.lagaceta.com.ar/nota/222629/espectaculos/sueno-arte-casa.html · Hyperallergic: https://hyperallergic.com/its-time-rethink-the-50-50-split-with-art-galleries</p>
+      <p>Las barras comparan porcentajes, no bases iguales: 10 % sobre 50 % de escala ocupa el 20 % del ancho; 27–28 % ocupa el 54–56 %.</p>
+    </aside>
+  </section>
+
+  <!-- X · ESCENA 13 · MARCO LEGAL -->
+  <section class="slide" aria-label="Escena 13: marco legal">
+    <div class="sala"><b>X</b>Acto V · 1:22 – 1:38</div>
+    <div class="marca">Marco legal</div>
+    <div class="beat">
+      <div>
+        <p class="kicker">Marco legal</p>
+        <h2>Pensado para <em>la ley argentina.</em></h2>
+        <div class="regla"></div>
+        <p class="lead">Artemi no custodia fondos. Vende el espacio; si el remate es formal, lo conduce un martillero matriculado (Ley 20.266).</p>
+      </div>
+      <div class="cuadros con-inserto">
+        <figure class="cuadro principal"><img src="img/e13.jpg" alt="Escena 13: la plata va del postor directo al contrato; nadie del equipo puede moverla"><figcaption><span><b>E13</b> · 1:21.7 – 1:38.3</span></figcaption></figure>
+        <figure class="cuadro inserto"><img src="img/e13b.jpg" alt="Escena 13: el espacio vende y el martillero matriculado usa Artemi"><figcaption></figcaption></figure>
+      </div>
+    </div>
+    <div class="folio"><span>Artemi · Placas del video</span><span class="n-folio"></span></div>
+    <aside class="notes">
+      <p><b>Escena 13 · 1:21.7–1:38.3 · Voz:</b> «Y está pensado para la ley argentina: Artemi no custodia fondos, la plata va directo al contrato y nadie del equipo puede moverla. Vende el espacio, y si el remate es formal, lo conduce un martillero matriculado, como pide la Ley 20.266 de martilleros, con Artemi como herramienta.»</p>
+      <p>Detalle de las demás leyes (27.739 · 25.246 · 24.240 · 25.326 · 11.723 · CCyC y ARCA): <code>MARCO-LEGAL.md</code>.</p>
+    </aside>
+  </section>
+
+  <!-- XI · ESCENA 14 · STELLAR -->
+  <section class="slide dark" aria-label="Escena 14: corre sobre Stellar">
+    <div class="sala"><b>XI</b>Acto VI · 1:38 – 1:43</div>
+    <div class="marca">Corre sobre Stellar</div>
+    <div class="beat">
+      <div>
+        <p class="kicker">Corre sobre Stellar</p>
+        <h2>Confirmaciones en segundos, <em>costos mínimos.</em></h2>
+        <div class="ideas">
+          <div class="idea"><div class="k">Costos mínimos</div><p>Comisión de red de la liquidación real: 0,001152 XLM.</p></div>
+          <div class="idea"><div class="k">Contrato Soroban</div><p>En Stellar Testnet, con 21 tests del contrato en verde.</p></div>
+        </div>
+      </div>
+      <div class="cuadros">
+        <figure class="cuadro"><img src="img/e14.jpg" alt="Escena 14: Stellar en grande, la cadena de ledgers y las tarjetas de confirmaciones y costos"><figcaption><span><b>E14</b> · 1:38.3 – 1:42.5</span><span>cadena de ledgers</span></figcaption></figure>
+      </div>
+    </div>
+    <div class="contrato">Contrato en Stellar Testnet · <b>CDX6G3F5DS2NUFFXZJ5XQSFHPTG6EKXY5GONXKLFLPNW6U7SVEPZ2RLJ</b></div>
+    <div class="folio"><span>Artemi · Placas del video</span><span class="n-folio"></span></div>
+    <aside class="notes">
+      <p><b>Escena 14 · 1:38.3–1:42.5 · Voz:</b> «Corre sobre Stellar: confirmaciones en segundos y costos mínimos.»</p>
+      <p>La comisión de red sale de la liquidación real (<code>feeCharged</code> 11520 stroops = 0,001152 XLM, ledger 5.969.792). «21 tests del contrato en verde»: <code>cargo test --lib</code>, 28/11/2026.</p>
+    </aside>
+  </section>
+
+  <!-- XII · ESCENA 15 · CIERRE -->
+  <section class="slide" aria-label="Escena 15: el que gana, ya pagó">
+    <div class="sala"><b>XII</b>Acto VI · 1:43 – 1:48</div>
+    <div class="marca">Demo en Stellar Testnet</div>
+    <div class="beat">
+      <div>
+        <img class="logo" src="../../web/public/brand/artemi-logo.png" alt="Artemi">
+        <h2>El que gana, <em>ya pagó.</em></h2>
+        <div class="regla"></div>
+        <p class="url">artemi-arte.vercel.app</p>
+        <p class="aviso-chico">Demo en Stellar Testnet con USDC de prueba · github.com/franfernande/rematarte</p>
+      </div>
+      <div class="cuadros">
+        <figure class="cuadro"><img src="img/e15.jpg" alt="Escena 15: el logo de Artemi con el lema El que gana, ya pagó"><figcaption><span><b>E15</b> · 1:42.5 – 1:47.9</span><span>logo y lema</span></figcaption></figure>
+      </div>
+    </div>
+    <div class="folio"><span>Artemi · Placas del video</span><span class="n-folio"></span></div>
+    <aside class="notes">
+      <p><b>Escena 15 · 1:42.5–1:47.9 · Voz:</b> «Artemi: el que gana, ya pagó.»</p>
+      <p><b>Subtítulo final:</b> <i>artemi-arte.vercel.app · Demo en Stellar Testnet con USDC de prueba.</i></p>
+    </aside>
+  </section>
+
+    <!-- XIII · POR QUÉ STELLAR Y NO UNA BASE DE DATOS -->
+  <section class="slide dark" aria-label="Por qué Stellar y no una base de datos">
+    <div class="sala"><b>XIII</b>Más allá del video</div>
+    <div class="marca">Por qué Stellar</div>
+    <p class="kicker">Por qué Stellar y no una base de datos</p>
+    <h2>Sin contrato, alguien tiene que guardar la plata. <em>Con contrato, nadie.</em></h2>
+    <div class="versus">
+      <div class="lado sin">
+        <div class="k">Con una base de datos</div>
+        <ul>
+          <li>Alguien tendría que <b>custodiar la plata de los postores</b>, y eso lo obliga a registrarse como PSAV ante la CNV.</li>
+          <li>O habría que <b>confiar en el espacio</b>: que guarde, devuelva y reparta a mano.</li>
+          <li>La oferta vuelve a ser una promesa.</li>
+        </ul>
+      </div>
+      <div class="lado con">
+        <div class="k">Con el contrato en Stellar</div>
+        <ul>
+          <li>La plata queda <b>bloqueada en reglas públicas</b>, que nadie del equipo puede cambiar.</li>
+          <li>Se <b>devuelve sola</b> al postor superado, en la misma transacción.</li>
+          <li>Se <b>reparte sola</b> al cierre entre artista y espacio, <b>verificable por cualquiera</b>.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="folio"><span>Artemi · Más allá del video</span><span class="n-folio"></span></div>
+    <aside class="notes">
+      <p>Una transferencia después de ganar vuelve a ser una promesa. Una planilla o una base de datos pueden anotar ofertas, pero no retienen la plata, no la devuelven al superado ni la reparten solas: eso lo hace el contrato Soroban, de código público.</p>
+      <p>Deben registrarse ante la CNV como PSAV quienes custodian, intercambian o transfieren activos virtuales por cuenta de terceros (Ley 27.739). Con el contrato, Artemi no custodia nada.</p>
+    </aside>
+  </section>
+
+  <!-- XIV · CÓMO SE CONSIGUE USDC -->
+  <section class="slide" aria-label="Cómo consigue USDC alguien que no usa cripto">
+    <div class="sala"><b>XIV</b>Más allá del video</div>
+    <div class="marca">USDC</div>
+    <p class="kicker">Para quien nunca usó cripto</p>
+    <h2>¿Y cómo consigo USDC <em>para ofertar?</em></h2>
+    <div class="fichas dos">
+      <div class="ficha"><div class="n">Con plata real</div><h4>Se compra en un proveedor registrado</h4><p>Los USDC se compran en un proveedor de servicios de activos virtuales (PSAV) registrado. <b>Artemi no cambia pesos por cripto</b>: solo usa USDC como medio de pago dentro de la subasta.</p><p class="pie">USDC es un dólar digital estable: la puja se respalda con un activo, no con un número en una planilla.</p></div>
+      <div class="ficha"><div class="n">Hoy, en la red de prueba</div><h4>La cuenta nueva recibe saldo de prueba</h4><p>Al entrar con la huella, la cuenta se crea sola y se completa hasta <b>200 USDC de prueba</b>, una vez por cuenta, para ofertar sin plata real.</p><p class="pie">Son USDC de prueba de Stellar Testnet: no son plata real.</p></div>
+    </div>
+    <div class="folio"><span>Artemi · Más allá del video</span><span class="n-folio"></span></div>
+    <aside class="notes">
+      <p>Comprar o vender USDC queda en manos de proveedores de servicios de activos virtuales registrados (MARCO-LEGAL.md). Artemi no ofrece cambio de pesos a USDC.</p>
+      <p>En Testnet, al preparar una cuenta nueva la app la fondea (Friendbot), agrega la trustline de USDC y completa el saldo hasta 200 USDC de prueba, una vez por cuenta.</p>
+    </aside>
+  </section>
+
+  <!-- XV · LO QUE EL VIDEO NO MOSTRÓ: EL ESPACIO -->
+  <section class="slide" aria-label="Lo que el video no mostró: el panel del espacio">
+    <div class="sala"><b>XV</b>Más allá del video</div>
+    <div class="marca">El panel del espacio</div>
+    <p class="kicker">Lo que el video no llegó a mostrar</p>
+    <h2>El espacio fija las reglas <em>antes de la primera oferta.</em></h2>
+    <div class="fichas">
+      <div class="ficha"><div class="n">01</div><h4>Carga la obra</h4><p>Desde su panel, el espacio carga la obra con su ficha, el <b>precio base</b>, el <b>incremento mínimo</b> y el <b>porcentaje para la artista</b>.</p><p class="pie">Al crear la subasta, esas reglas quedan fijas en el contrato: nadie puede cambiar el reparto después.</p></div>
+      <div class="ficha"><div class="n">02</div><h4>Imprime los QR</h4><p>Una hoja de cartelas con el QR de cada obra, lista para imprimir y pegar al lado del cuadro.</p><p class="pie">Cada QR abre la ficha de su obra en el celular, sin instalar nada.</p></div>
+      <div class="ficha"><div class="n">03</div><h4>Ventas y contactos</h4><p>Al cierre, el panel muestra quién ganó cada obra y su contacto, con un acceso directo a WhatsApp para coordinar la entrega.</p><p class="pie">El panel está protegido con contraseña: solo lo ve el espacio.</p></div>
+    </div>
+    <div class="folio"><span>Artemi · Más allá del video</span><span class="n-folio"></span></div>
+    <aside class="notes">
+      <p>El espacio es quien vende: carga la obra, define el precio base, el incremento mínimo y el reparto con la artista, y crea la subasta. Una vez creada, nadie del equipo puede cambiar el reparto.</p>
+      <p>El contrato garantiza el pago, no la logística física: la entrega o el retiro de la obra se coordinan con el espacio.</p>
+    </aside>
+  </section>
+
+  <!-- XVI · REGLAS QUE PROTEGEN LA PUJA -->
+  <section class="slide" aria-label="Reglas que protegen la puja">
+    <div class="sala"><b>XVI</b>Más allá del video</div>
+    <div class="marca">Reglas del contrato</div>
+    <p class="kicker">Lo que el contrato hace solo</p>
+    <h2>Reglas iguales para todos, <em>sin intervención manual.</em></h2>
+    <div class="fichas cuatro">
+      <div class="ficha"><div class="n">Anti-sniping</div><p>Si alguien oferta cuando faltan menos de 5 minutos, el cierre se corre a 5 minutos después de esa oferta. Nadie gana en el último segundo.</p><p class="pie">En la prueba real (subasta 3), el cierre se extendió solo.</p></div>
+      <div class="ficha"><div class="n">Reembolso pendiente</div><p>Si una devolución no puede completarse, la subasta no se bloquea: el monto queda registrado y la persona lo reclama después.</p><p class="pie">Función <code>claim_refund</code> del contrato.</p></div>
+      <div class="ficha"><div class="n">Cualquiera liquida</div><p>Al cierre, cualquiera puede ejecutar la liquidación: no hace falta perseguir al ganador ni esperar a nadie.</p><p class="pie">Una segunda liquidación es rechazada.</p></div>
+      <div class="ficha"><div class="n">Contacto opcional</div><p>Antes de ofertar, el postor puede dejar nombre, apellido y teléfono para que el espacio le escriba si gana. También puede ofertar sin dejarlos.</p><p class="pie">Los datos se firman con su wallet; esa firma no mueve fondos.</p></div>
+    </div>
+    <div class="folio"><span>Artemi · Más allá del video</span><span class="n-folio"></span></div>
+    <aside class="notes">
+      <p>Anti-sniping: una oferta en los últimos 300 segundos lleva el cierre a 300 segundos después de esa oferta (now + 300), sin acortarlo nunca. En el smoke test de la subasta 3 el cierre pasó de 1795801044 a 1795801289 (Unix).</p>
+      <p>Las ofertas, reembolsos y liquidaciones emiten eventos públicos (bid, refund, settled) que cualquiera puede leer.</p>
+    </aside>
+  </section>
+
+  <!-- XVII · MARCO LEGAL -->
+  <section class="slide" aria-label="Marco legal: las leyes que tuvimos en cuenta">
+    <div class="sala"><b>XVII</b>Más allá del video</div>
+    <div class="marca">Marco legal</div>
+    <p class="kicker">Las leyes que tuvimos en cuenta</p>
+    <h2>Artemi es la herramienta; <em>el espacio es quien vende.</em></h2>
+    <div class="fichas dos">
+      <div class="ficha"><div class="n">Ley 20.266 · Martilleros y corredores</div><p>El remate público es actividad de martilleros matriculados. Si el remate es formal, lo conduce un martillero matriculado y Artemi es su herramienta.</p></div>
+      <div class="ficha"><div class="n">Ley 27.739 · Registro de PSAV de la CNV</div><p>Artemi no custodia claves ni fondos: la cuenta vive en el dispositivo del postor y la plata va al contrato. No cambia pesos por cripto.</p></div>
+      <div class="ficha"><div class="n">Ley 25.246 · Prevención del lavado (UIF)</div><p>La obligación es del espacio que vende. Artemi le da un registro de cada operación y los datos del postor firmados con su wallet.</p></div>
+      <div class="ficha"><div class="n">Ley 25.326 · Datos personales</div><p>Solo nombre, apellido y teléfono, para coordinar la entrega. No se publican ni se escriben en la cadena; solo los ve el espacio.</p></div>
+    </div>
+    <p class="aviso-chico ancho">También: Ley 24.240 de defensa del consumidor (cada ficha muestra la obra, el precio mínimo, el incremento, el cierre y el reparto). Detalle completo en MARCO-LEGAL.md; no reemplaza el asesoramiento de un abogado.</p>
+    <div class="folio"><span>Artemi · Más allá del video</span><span class="n-folio"></span></div>
+    <aside class="notes">
+      <p>Artemi es software: el espacio carga la obra, define el precio mínimo y el reparto, crea la subasta y responde ante el comprador. Artemi no compra, no vende y no intermedia la operación.</p>
+      <p>Otras normas consideradas en MARCO-LEGAL.md: Ley 11.723 de propiedad intelectual, Código Civil y Comercial y normativa tributaria de ARCA.</p>
+    </aside>
+  </section>
+
+  <!-- XVIII · MERCADO -->
+  <section class="slide" aria-label="Mercado: para quién y hacia dónde crece">
+    <div class="sala"><b>XVIII</b>Más allá del video</div>
+    <div class="marca">Mercado</div>
+    <p class="kicker">Hacia dónde puede crecer</p>
+    <h2>Un mercado que ya existe, <em>en una región que ya usa dólares digitales.</em></h2>
+    <div class="fichas mercado">
+      <div class="ficha"><div class="n">Mercado del arte · 2025</div><h4>US$ 59.600 M</h4><p>Ventas estimadas en el mundo en 2025 (+4 %). Los <b>remates públicos</b> sumaron <b>US$ 20.700 M</b> (+9 %).</p><p class="pie">Art Basel &amp; UBS, Global Art Market Report 2026.</p></div>
+      <div class="ficha"><div class="n">arteBA 2025 · Buenos Aires</div><h4>67 galerías</h4><p>De 16 países, con <b>más de 400 artistas</b>, en la feria de arte más grande del país.</p><p class="pie">Buenos Aires Herald, 2025.</p></div>
+      <div class="ficha"><div class="n">Argentina · cripto</div><h4>US$ 93.900 M</h4><p>En volumen cripto entre julio de 2022 y junio de 2025: <b>segunda de Latinoamérica</b>. Con el peso argentino, las stablecoins son más de la mitad de las compras en exchanges.</p><p class="pie">Chainalysis, Geography of Cryptocurrency Report 2025.</p></div>
+    </div>
+    <p class="aviso-chico ancho">Artemi apunta primero a artistas, talleres y espacios culturales que venden obras durante una muestra. Fuentes con link en las notas y en el README del repo.</p>
+    <div class="folio"><span>Artemi · Más allá del video</span><span class="n-folio"></span></div>
+    <aside class="notes">
+      <p><b>Mercado del arte:</b> «The global art market returned to growth in 2025, with sales increasing by 4% year-on-year in value to an estimated $59.6 billion»; «public auction sales up by 9% to $20.7 billion». Art Basel &amp; UBS, The Art Basel and UBS Global Art Market Report 2026: https://www.artbasel.com/news/the-art-basel-and-ubs-global-art-market-report-2026</p>
+      <p><b>arteBA 2025</b> (29 al 31 de agosto, Costa Salguero): más de 400 artistas, 67 galerías de 16 países. Buenos Aires Herald: https://buenosairesherald.com/culture-ideas/arts-culture-ideas/buenos-aires-premiere-art-fest-arteba-announces-2025-fair · coincide Perfil: https://noticias.perfil.com/noticias/cultura/arteba-mas-joven-e-internacional-que-nunca.phtml</p>
+      <p><b>Cripto en Argentina:</b> «Argentina ranks second regionally with $93.9 billion in transaction volume» (julio 2022 – junio 2025); para el peso argentino, «stablecoin purchases make up over half of all exchange purchases» (julio 2024 – junio 2025, datos de order books de CryptoCompare). Chainalysis, 2025 Geography of Cryptocurrency Report (2/10/2025): https://www.chainalysis.com/blog/latin-america-crypto-adoption-2025/</p>
+    </aside>
+  </section>
+
+  <!-- XIX · HOJA DE RUTA -->
+  <section class="slide" aria-label="Hoja de ruta: próximos pasos">
+    <div class="sala"><b>XIX</b>Más allá del video</div>
+    <div class="marca">Hoja de ruta</div>
+    <p class="kicker">Hoja de ruta · próximos pasos, sin fechas</p>
+    <h2>Hoy funciona en Testnet. <em>Esto es lo que sigue.</em></h2>
+    <div class="fichas ruta">
+      <div class="ficha"><div class="n">01 · Red principal</div><h4>De Testnet a mainnet</h4><p>Pasar a la red principal de Stellar con USDC de Circle: el contrato recibe el token como parámetro, sin reescribir la subasta.</p><p class="pie">Antes: auditoría y build verificable SEP-55.</p></div>
+      <div class="ficha"><div class="n">02 · Pilotos</div><h4>Primeros espacios piloto</h4><p>Llevar Artemi a muestras reales de artistas, talleres y espacios culturales.</p><p class="pie">Hoy: subastas de prueba, sin dinero real.</p></div>
+      <div class="ficha"><div class="n">03 · Comisión</div><h4>Validar el 10 % con los primeros espacios</h4><p>10 % solo si la obra se vende, cobrado al espacio u organizador como servicio de software, fuera del contrato.</p><p class="pie">Hoy el contrato reparte solo entre artista y espacio.</p></div>
+      <div class="ficha"><div class="n">04 · Organizadores</div><h4>Organizadores recurrentes</h4><p>Fundaciones, ferias y bodegas que organizan remates repetidamente.</p><p class="pie">Próximo paso: armar el plan.</p></div>
+      <div class="ficha"><div class="n">05 · Reventa</div><h4>Regalía de reventa</h4><p>Si la obra se revende, la artista vuelve a cobrar.</p><p class="pie">Propuesta a futuro: hoy no está en el contrato.</p></div>
+      <div class="ficha"><div class="n">06 · De pesos a USDC</div><h4>On-ramp con un PSAV</h4><p>Sumar la compra de USDC con un proveedor de servicios de activos virtuales registrado.</p><p class="pie">Artemi no cambia pesos por cripto.</p></div>
+    </div>
+    <div class="folio"><span>Artemi · Más allá del video</span><span class="n-folio"></span></div>
+    <aside class="notes">
+      <p>Son próximos pasos, no hechos: no hay fechas ni clientes comprometidos. Hoy: contrato en Stellar Testnet con USDC de prueba, 21 tests en verde y la subasta 5 verificable en la cadena.</p>
+      <p>Modelo de negocio (PITCH.md): comisión del 10 % solo cuando la obra se vende (propuesta comercial, a validar con los primeros espacios; la demo no cobra nada); plan para organizadores recurrentes; regalía de reventa como propuesta a futuro. La comisión se cobra como servicio de software; Artemi no custodia fondos (MARCO-LEGAL.md).</p>
+      <p>Mainnet: el contrato recibe el token como parámetro, así que se usaría el SAC de USDC de Circle; antes corresponde auditoría y build verificable SEP-55. Comprar USDC queda en manos de un PSAV registrado (Ley 27.739).</p>
+    </aside>
+  </section>
+
+  <!-- XX · VERIFICALO EN LA CADENA -->
+  <section class="slide" id="verifica" aria-label="Verificalo en la cadena">
+    <div class="sala"><b>XX</b>Verificalo</div>
+    <div class="marca">Stellar Testnet</div>
+    <p class="kicker">Subasta 5 · Stellar Testnet · USDC de prueba</p>
+    <h2>Verificalo <em>en la cadena.</em></h2>
+    <table class="registro">
+      <thead><tr><th>Asiento</th><th>Acto</th><th>Resultado</th><th>Transacción en stellar.expert</th></tr></thead>
+      <tbody>
+        <tr><td>i.</td><td class="acto">Se abre la subasta</td><td>Precio base 50 USDC, incremento 5, reparto 80 / 20.</td><td><a href="https://stellar.expert/explorer/testnet/tx/15f41d060773bd182f64961396b2b0d53f42cf7e7d391c0c585da351de2c3c3c">15f41d06…2c3c3c</a></td></tr>
+        <tr><td>ii.</td><td class="acto">Oferta de 50 USDC · E09</td><td>Depositada en el contrato.</td><td><a href="https://stellar.expert/explorer/testnet/tx/ad25c955e2758b932eb742cab149f33977367e2fba9caf0fee274e65652592c3">ad25c955…2592c3</a></td></tr>
+        <tr><td>iii.</td><td class="acto">Oferta de 55 USDC · E10</td><td>Quien ofertó 50 recuperó sus 50 USDC en la misma transacción.</td><td><a href="https://stellar.expert/explorer/testnet/tx/de35d34722ac8f63cd1faa478c98986c7672f1f16f3146cbdcdaabe330bf7ded">de35d347…bf7ded</a></td></tr>
+        <tr><td>iv.</td><td class="acto">Liquidación · E11</td><td>44 USDC a la artista y 11 al espacio.</td><td><a href="https://stellar.expert/explorer/testnet/tx/040ae1679a2f9b6a0f5a0995cec681a33167a89a103ca63ac9ad6f8a22d22685">040ae167…d22685</a></td></tr>
+      </tbody>
+    </table>
+    <div class="respaldo">
+      <div class="video"><b>Contrato Soroban en Stellar Testnet</b><a href="https://stellar.expert/explorer/testnet/contract/CDX6G3F5DS2NUFFXZJ5XQSFHPTG6EKXY5GONXKLFLPNW6U7SVEPZ2RLJ" style="color:#fff;text-decoration:none"><code>CDX6G3F5DS2NUFFXZJ5XQSFHPTG6EKXY5GONXKLFLPNW6U7SVEPZ2RLJ</code></a></div>
+      <div>21 tests del contrato en verde. Código y transacciones públicos: cualquiera puede auditar cada oferta, devolución y reparto.</div>
+    </div>
+    <div class="folio"><span>github.com/franfernande/rematarte · artemi-arte.vercel.app</span><span class="n-folio"></span></div>
+    <aside class="notes">
+      <p>Cada hash es un link a stellar.expert (Testnet). La subasta 5 se corrió por CLI con cuentas de prueba el 28/11/2026: artista GCWN…UMTF, espacio GAWD…WYOQ, primera oferta GBQB…RDNL, ganador GADR…23JB.</p>
+      <p>Smoke test anterior (subasta 3), con otros montos: oferta de 12 con devolución de 10 (490b3cf0…eaef1e) y liquidación 9,6 / 2,4 (f2b18805…f07ac2).</p>
+    </aside>
+  </section>
+
+</main>
+</div>
+
+<div class="notes-panel" id="notes" aria-live="polite"></div>
+<div class="ui" id="ui" aria-hidden="true"><div class="bar"><i id="bar"></i></div><span class="hint">← → navegar · F pantalla completa · N notas</span></div>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var stage = document.getElementById('stage');
+  var notes = document.getElementById('notes');
+  var bar = document.getElementById('bar');
+  var ui = document.getElementById('ui');
+  var roman = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX'];
+  var current = 0, quietTimer = null;
+
+  slides.forEach(function (s, i) {
+    var f = s.querySelector('.n-folio');
+    if (f) f.textContent = roman[i] + ' / ' + roman[slides.length - 1];
+  });
+
+  function wake() { ui.classList.remove('quiet'); clearTimeout(quietTimer); quietTimer = setTimeout(function () { ui.classList.add('quiet'); }, 3500); }
+  document.addEventListener('mousemove', wake);
+
+  function fit() { stage.style.transform = 'scale(' + Math.min(window.innerWidth / 1600, window.innerHeight / 900) + ')'; }
+
+  function render() {
+    slides.forEach(function (el, i) {
+      el.classList.toggle('is-active', i === current);
+      el.setAttribute('aria-hidden', i === current ? 'false' : 'true');
+    });
+    bar.style.width = ((current + 1) / slides.length * 100) + '%';
+    var aside = slides[current].querySelector('.notes');
+    notes.innerHTML = '<div class="lbl">Notas · ' + roman[current] + '</div>' + (aside ? aside.innerHTML : '');
+    if (location.hash !== '#' + (current + 1)) history.replaceState(null, '', '#' + (current + 1));
+  }
+  function go(i) { current = Math.max(0, Math.min(slides.length - 1, i)); render(); }
+
+  function fromHash() {
+    var n = parseInt((location.hash || '').replace('#', ''), 10);
+    if (n >= 1 && n <= slides.length) current = n - 1;
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key;
+    wake();
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'Enter') { e.preventDefault(); go(current + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); go(current - 1); }
+    else if (k === 'Home') go(0);
+    else if (k === 'End') go(slides.length - 1);
+    else if (k === 'f' || k === 'F') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+      else document.exitFullscreen && document.exitFullscreen();
+    }
+    else if (k === 'n' || k === 'N') notes.classList.toggle('on');
+  });
+
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('a, button, .notes-panel')) return;
+    if (e.clientX < window.innerWidth * 0.3) go(current - 1); else go(current + 1);
+  });
+
+  var tx = null;
+  document.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 40) go(current + (dx < 0 ? 1 : -1));
+    tx = null;
+  });
+
+  window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', function () { fromHash(); render(); });
+  fromHash(); fit(); render(); wake();
+})();
+</script>
+</body>
+</html>

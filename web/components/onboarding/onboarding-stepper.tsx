@@ -4,6 +4,7 @@ import { T, TranslatedAttributes } from "@/components/language-switch";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { useWallet } from "@/components/wallet-provider";
+import { UsdcExplainer } from "@/components/auction/usdc-explainer";
 import { formatUsdc, shortAddress, txUrl } from "@/lib/format";
 import {
   ONBOARDING_TARGET_STROOPS,
@@ -65,7 +66,7 @@ function OnboardingStepperContent({ obra }: { obra?: string }) {
   const [refreshError, setRefreshError] = useState<string | null>(null);
   const [hasReadAccountState, setHasReadAccountState] = useState(false);
   const [liveMessage, setLiveMessage] = useState(
-    address ? "Wallet conectada. Leyendo el estado real de tu cuenta en la red de prueba." : "Conectá una wallet para empezar.",
+    address ? "Billetera conectada. Leyendo el estado real de tu cuenta en la red de prueba." : "Conectá tu billetera para empezar.",
   );
   const [usdcTxHash, setUsdcTxHash] = useState<string | null>(null);
   const [fundingTxHash, setFundingTxHash] = useState<string | null>(null);
@@ -152,7 +153,7 @@ function OnboardingStepperContent({ obra }: { obra?: string }) {
   async function handleConnect() {
     setStepError("wallet", null);
     setStepNotice("wallet", null);
-    setLiveMessage("Abriendo el selector de wallet.");
+    setLiveMessage("Abriendo el selector de billetera.");
     try {
       const connected = await connect();
       if (!connected) {
@@ -161,7 +162,7 @@ function OnboardingStepperContent({ obra }: { obra?: string }) {
         setLiveMessage(message);
         return;
       }
-      setLiveMessage("Wallet conectada. Leyendo el estado real de tu cuenta en la red de prueba.");
+      setLiveMessage("Billetera conectada. Leyendo el estado real de tu cuenta en la red de prueba.");
     } catch (error) {
       if (isCancellationError(error)) {
         const message = "No se conectó ninguna cuenta. Podés retomar cuando quieras.";
@@ -169,7 +170,7 @@ function OnboardingStepperContent({ obra }: { obra?: string }) {
         setLiveMessage(message);
         return;
       }
-      const message = onboardingErrorMessage(error, "No pudimos conectar la wallet.");
+      const message = onboardingErrorMessage(error, "No pudimos conectar la billetera.");
       setStepError("wallet", message);
       setLiveMessage(message);
     }
@@ -206,7 +207,7 @@ function OnboardingStepperContent({ obra }: { obra?: string }) {
     setWorkingStep("asset");
     setStepError("asset", null);
     setStepNotice("asset", null);
-    setLiveMessage("Preparando la habilitación de USDC de prueba para firmar.");
+    setLiveMessage("Preparando la habilitación de USDC de prueba para confirmar.");
     try {
       const result = await createUsdcTrustline(address, signTransaction);
       if (result.hash) setUsdcTxHash(result.hash);
@@ -216,8 +217,8 @@ function OnboardingStepperContent({ obra }: { obra?: string }) {
       }
     } catch (error) {
       if (isCancellationError(error)) {
-        setStepNotice("asset", "No se envió ninguna firma. USDC queda pendiente hasta que confirmes.");
-        setLiveMessage("No se envió ninguna firma. USDC queda pendiente hasta que confirmes.");
+        setStepNotice("asset", "No se confirmó nada. USDC queda pendiente hasta que confirmes.");
+        setLiveMessage("No se confirmó nada. USDC queda pendiente hasta que confirmes.");
       } else {
         const message = onboardingErrorMessage(error, "No pudimos habilitar USDC de prueba.");
         setStepError("asset", message);
@@ -307,7 +308,7 @@ function OnboardingStepperContent({ obra }: { obra?: string }) {
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="inline-flex items-center gap-2 rounded-full bg-exito/10 px-3 py-2 text-sm text-exito">
                     <span className="size-2 rounded-full bg-exito" aria-hidden />
-                    <T>Wallet conectada</T>
+                    <T>Billetera conectada</T>
                   </span>
                   <TranslatedAttributes><span className="font-mono text-xs text-tinta-2" title={address}>
                     <T>{shortAddress(address)}</T>
@@ -358,7 +359,7 @@ function OnboardingStepperContent({ obra }: { obra?: string }) {
             <TranslatedAttributes><OnboardingStepCard
               number={3}
               title="Habilitá USDC de prueba"
-              description="Tu cuenta necesita permiso para recibir este USDC de prueba. Lo vas a firmar una sola vez con tu wallet."
+              description="Tu cuenta necesita permiso para recibir este USDC de prueba. Lo confirmás una sola vez desde tu billetera."
               status={statusFor("asset", usdcEnabled, accountDone)}
               busy={workingStep === "asset"}
               error={errors.asset}
@@ -389,7 +390,7 @@ function OnboardingStepperContent({ obra }: { obra?: string }) {
                     disabled={!accountDone || busy || checking}
                     className={primaryButton}
                   >
-                    <T>{workingStep === "asset" ? "Esperando firma…" : "Habilitar USDC"}</T>
+                    <T>{workingStep === "asset" ? "Esperando confirmación…" : "Habilitar USDC"}</T>
                   </button>
                   <p className="text-sm text-tinta-2">
                     <T>{!address
@@ -398,7 +399,7 @@ function OnboardingStepperContent({ obra }: { obra?: string }) {
                         ? "Primero activá tu cuenta."
                         : checking
                           ? "Estamos leyendo tu estado real."
-                          : "Se abre tu wallet para confirmar."}</T>
+                          : "Se abre tu billetera para confirmar."}</T>
                   </p>
                 </div>
               )}
@@ -451,13 +452,14 @@ function OnboardingStepperContent({ obra }: { obra?: string }) {
                   </p>
                 </div>
               )}
+              <UsdcExplainer className="mt-4" />
             </OnboardingStepCard></TranslatedAttributes>
 
             <TranslatedAttributes><OnboardingStepCard
               title="Listo para ofertar"
               description={
                 fundsDone
-                  ? "Ya tenés wallet, cuenta activa y saldo de prueba. Volvé a la muestra y elegí una obra."
+                  ? "Ya tenés billetera, cuenta activa y saldo de prueba. Volvé a la muestra y elegí una obra."
                   : "Cuando termines los pasos anteriores, acá aparecen los enlaces para volver a la muestra o a la obra."
               }
               status={fundsDone ? "hecho" : "pendiente"}
@@ -502,7 +504,7 @@ function OnboardingStepperContent({ obra }: { obra?: string }) {
             {address ? (
               <dl className="mt-4 flex flex-col gap-3">
                 <div className="flex items-center justify-between gap-3 border-b border-linea/70 pb-3">
-                  <dt className="text-sm text-tinta-2">Wallet</dt>
+                  <dt className="text-sm text-tinta-2"><T>Billetera</T></dt>
                   <TranslatedAttributes><dd className="font-mono text-xs text-tinta" title={address}>
                     <T>{shortAddress(address)}</T>
                   </dd></TranslatedAttributes>
@@ -522,7 +524,7 @@ function OnboardingStepperContent({ obra }: { obra?: string }) {
                     ))}
               </dl>
             ) : (
-              <p className="mt-4 text-sm leading-relaxed text-tinta-2"><T>Todavía no hay una wallet conectada.</T></p>
+              <p className="mt-4 text-sm leading-relaxed text-tinta-2"><T>Todavía no hay una billetera conectada.</T></p>
             )}
 
             <T>{refreshError && (

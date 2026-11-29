@@ -16,13 +16,13 @@ Se recorrieron estas rutas con Chromium/Playwright, en `390×844` y `1280×800`,
 
 | Ruta | Mobile | Desktop | Estado |
 |---|---|---|---|
-| `/` | `audits/frontend/screens/final-home-mobile.png` | `audits/frontend/screens/final-home-desktop.png` | 200 |
-| `/obra/atardecer-en-uspallata` | `audits/frontend/screens/final-obra-atardecer-mobile.png` | `audits/frontend/screens/final-obra-atardecer-desktop.png` | 200 |
-| `/obra/vinedos-al-sur` | `audits/frontend/screens/final-obra-vinedos-mobile.png` | `audits/frontend/screens/final-obra-vinedos-desktop.png` | 200 |
-| `/obra/cerro-en-calma` | `audits/frontend/screens/final-obra-cerro-mobile.png` | `audits/frontend/screens/final-obra-cerro-desktop.png` | 200 |
-| `/empezar` | `audits/frontend/screens/final-empezar-mobile.png` | `audits/frontend/screens/final-empezar-desktop.png` | 200 |
-| `/qr` | `audits/frontend/screens/final-qr-mobile.png` | `audits/frontend/screens/final-qr-desktop.png` | 200 |
-| `/ruta-que-no-existe` | `audits/frontend/screens/final-404-mobile.png` | `audits/frontend/screens/final-404-desktop.png` | 404 esperado |
+| `/` | `docs/interno/auditorias/frontend/screens/final-home-mobile.png` | `docs/interno/auditorias/frontend/screens/final-home-desktop.png` | 200 |
+| `/obra/atardecer-en-uspallata` | `docs/interno/auditorias/frontend/screens/final-obra-atardecer-mobile.png` | `docs/interno/auditorias/frontend/screens/final-obra-atardecer-desktop.png` | 200 |
+| `/obra/vinedos-al-sur` | `docs/interno/auditorias/frontend/screens/final-obra-vinedos-mobile.png` | `docs/interno/auditorias/frontend/screens/final-obra-vinedos-desktop.png` | 200 |
+| `/obra/cerro-en-calma` | `docs/interno/auditorias/frontend/screens/final-obra-cerro-mobile.png` | `docs/interno/auditorias/frontend/screens/final-obra-cerro-desktop.png` | 200 |
+| `/empezar` | `docs/interno/auditorias/frontend/screens/final-empezar-mobile.png` | `docs/interno/auditorias/frontend/screens/final-empezar-desktop.png` | 200 |
+| `/qr` | `docs/interno/auditorias/frontend/screens/final-qr-mobile.png` | `docs/interno/auditorias/frontend/screens/final-qr-desktop.png` | 200 |
+| `/ruta-que-no-existe` | `docs/interno/auditorias/frontend/screens/final-404-mobile.png` | `docs/interno/auditorias/frontend/screens/final-404-desktop.png` | 404 esperado |
 
 ### Resultado de regresiones
 

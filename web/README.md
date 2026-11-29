@@ -1,6 +1,6 @@
 # Artemi — web (G2)
 
-Next.js (App Router) + TypeScript + Tailwind v4, mobile-first. Tareas B1–B8 de [`docs/plan.md`](../docs/plan.md).
+Next.js (App Router) + TypeScript + Tailwind v4, mobile-first. Tareas B1–B8 de [`docs/interno/plan.md`](../docs/interno/plan.md).
 
 ## Correr en local
 

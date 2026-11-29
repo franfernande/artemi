@@ -15,7 +15,7 @@ const fullButton = `${buttonBase} min-h-11 px-4 text-sm`;
 function kindLabel(kind: WalletKind | null): string {
   if (kind === "passkey") return "Cuenta con huella";
   if (kind === "device") return "Cuenta en este dispositivo";
-  return "Wallet externa Albedo o Varial";
+  return "Billetera externa Albedo o Varial";
 }
 
 export function AccountPanel({ address, walletKind, onDisconnect }: { address: string; walletKind: WalletKind | null; onDisconnect: () => void }) {

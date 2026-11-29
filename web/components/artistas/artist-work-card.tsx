@@ -28,7 +28,7 @@ export function ArtistWorkCard({ obra, auctionId }: { obra: Obra; auctionId?: nu
         </div>
       </Link>
       <div className="mt-4 border-t border-malbec/60 pt-3">
-        {obra.reproduccion && <p className="etiqueta mb-2"><T>Subasta de demostración · Stellar Testnet</T></p>}
+        {obra.reproduccion && <p className="etiqueta mb-2"><T>Subasta de demostración · Red de prueba</T></p>}
         {auctionId === undefined ? (
           <p className="text-sm text-piedra"><T>Subasta todavía no publicada</T></p>
         ) : (

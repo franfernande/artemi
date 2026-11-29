@@ -8,7 +8,7 @@ No conocemos los campos exactos del formulario de Apex. No los inventamos: `[COM
 
 | Ítem | Estado / valor | Responsable | Hora objetivo |
 |---|---|---|---|
-| Repo | https://github.com/franfernande/artemi | [COMPLETAR: responsable] | 22:30 |
+| Repo | https://github.com/franfernande/rematarte | [COMPLETAR: responsable] | 22:30 |
 | URL de la app | https://artemi-arte.vercel.app | [COMPLETAR: responsable] | 22:30 |
 | Contract ID | `CDX6G3F5DS2NUFFXZJ5XQSFHPTG6EKXY5GONXKLFLPNW6U7SVEPZ2RLJ` | [COMPLETAR: responsable] | 22:30 |
 | Video | `[COMPLETAR: link al video]` | [COMPLETAR: responsable] | 22:30 |

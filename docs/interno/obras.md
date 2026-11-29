@@ -58,7 +58,7 @@ Si una obra no tiene buena foto, es mejor pedir otra antes de publicarla: la fic
    ```
 
    Como el archivo ya existe en la rama, `bash scripts/deploy.sh` también lo toma; `OBRAS_FILE` existe en `scripts/deploy.sh`. El deploy crea un contrato nuevo, corre `create_auction` por cada obra y regenera `web/data/deploy.testnet.json` con el mapping `slug -> auction id`.
-3. En el **mismo PR** tienen que ir juntos: `web/data/obras.json`, `web/public/obras/*.jpg`, el `web/data/deploy.testnet.json` regenerado y el contract ID nuevo actualizado en `README.md` y `docs/entrega.md`. No mergear `obras.json` solo: si no, la web muestra obras reales pero sigue apuntando al contrato viejo con los slugs de ejemplo.
+3. En el **mismo PR** tienen que ir juntos: `web/data/obras.json`, `web/public/obras/*.jpg`, el `web/data/deploy.testnet.json` regenerado y el contract ID nuevo actualizado en `README.md` y `docs/interno/entrega.md`. No mergear `obras.json` solo: si no, la web muestra obras reales pero sigue apuntando al contrato viejo con los slugs de ejemplo.
 4. Verificar el build con los dos archivos de datos reales:
 
    ```bash

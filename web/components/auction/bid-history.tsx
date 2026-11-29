@@ -14,7 +14,7 @@ function eventLine(event: AuctionEvent, address: string | null): { title: string
   if (event.kind === "refund") {
     return {
       title: `Reembolso de ${formatUsdc(event.amount)} USDC`,
-      detail: `${bidder} · ${event.pending ? "quedó pendiente" : "volvió a la wallet"}`,
+      detail: `${bidder} · ${event.pending ? "quedó pendiente" : "volvió a su cuenta"}`,
     };
   }
   const winner = event.winner ? (event.winner === address ? "Vos" : shortAddress(event.winner)) : "Sin ganador";
@@ -89,7 +89,7 @@ export function BidHistory({ events, now, address, hasBid = false, highestBid = 
                     rel="noreferrer"
                     className="mt-1 inline-flex min-h-8 items-center text-xs font-medium text-malbec underline decoration-malbec/30 underline-offset-4 transition-colors hover:text-malbec-2"
                   >
-                    <T>Ver en el explorador</T>
+                    <T>Ver en la cadena</T>
                   </a>
                 </div>
               </li>

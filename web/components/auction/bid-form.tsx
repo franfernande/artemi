@@ -11,6 +11,7 @@ import { ContactForm, type ContactFields } from "@/components/contacto/contact-f
 import { useWallet } from "@/components/wallet-provider";
 import { stroopsToInput } from "./auction-utils";
 import { idleTransaction, TransactionStatus, type TransactionView } from "./transaction-status";
+import { UsdcExplainer } from "./usdc-explainer";
 
 type BalanceResult = {
   owner: string;
@@ -128,7 +129,7 @@ export function BidForm({ auction, titulo, onRefresh }: { auction: AuctionState;
 
   async function executeBid(bidder: string, bidAmount: bigint) {
     const signWithProgress: typeof signTransaction = async (xdr, opts) => {
-      setTransaction({ state: "working", message: "Confirmá en tu wallet…" });
+      setTransaction({ state: "working", message: "Confirmá la operación…" });
       const signed = await signTransaction(xdr, opts);
       setTransaction({ state: "working", message: "Enviando a la red…" });
       return signed;
@@ -144,6 +145,7 @@ export function BidForm({ auction, titulo, onRefresh }: { auction: AuctionState;
       state: "success",
       message: `Tu oferta de ${formatUsdc(bidAmount)} USDC está depositada.`,
       hash: result.hash,
+      linkLabel: "Ver tu depósito en la cadena",
     });
     setInputOverride(null);
     onRefresh();
@@ -170,7 +172,7 @@ export function BidForm({ auction, titulo, onRefresh }: { auction: AuctionState;
     setBusy(true);
     setSuccessfulBid(null);
     setContactError(null);
-    setTransaction({ state: "working", message: address ? "Preparando tu oferta…" : "Conectá tu wallet…" });
+    setTransaction({ state: "working", message: address ? "Preparando tu oferta…" : "Entrando a tu cuenta…" });
     try {
       const bidder = address ?? (await connect());
       if (!bidder) {
@@ -230,7 +232,7 @@ export function BidForm({ auction, titulo, onRefresh }: { auction: AuctionState;
       setContactError(
         cause instanceof ContactoApiError
           ? cause.message
-          : "No se pudo confirmar la firma de la wallet. Probá de nuevo y aceptá la firma.",
+          : "No pudimos confirmar que la cuenta es tuya. Probá de nuevo y aceptá la confirmación.",
       );
       setBusy(false);
       return;
@@ -348,6 +350,7 @@ export function BidForm({ auction, titulo, onRefresh }: { auction: AuctionState;
         <T>{contactNotice && (
           <p role="status" className="rounded-sm border border-ocre/40 bg-ocre/10 px-3 py-2 text-xs text-tinta-2"><T>{contactNotice}</T></p>
         )}</T>
+        <UsdcExplainer />
       </div>
 
       {contactStep && (

@@ -111,7 +111,7 @@ async function Portada() {
               <Link className="sala-texto" href={`/artistas/${artistaDestacadaSlug}`}><T>Conocé al artista</T></Link>
             </div>
             <div className="sala-puja">
-              {destacada.reproduccion && <p className="etiqueta mb-3"><T>Subasta de demostración · Stellar Testnet</T></p>}
+              {destacada.reproduccion && <p className="etiqueta mb-3"><T>Subasta de demostración · Red de prueba</T></p>}
               {auctionDestacada === undefined ? <p><T>Subasta todavía no publicada</T></p> : <AuctionBadge auctionId={auctionDestacada} />}
             </div>
           </div>
@@ -131,7 +131,7 @@ async function Portada() {
                   <h3 className="mt-1 font-serif text-3xl leading-tight group-hover:text-malbec sm:text-4xl">{obra.titulo}</h3>
                 </Link>
                 <div className="mt-5 border-t border-linea pt-3">
-                  {obra.reproduccion && <p className="etiqueta mb-2"><T>Subasta de demostración · Stellar Testnet</T></p>}
+                  {obra.reproduccion && <p className="etiqueta mb-2"><T>Subasta de demostración · Red de prueba</T></p>}
                   {subastas[obra.slug] !== undefined ? <AuctionBadge auctionId={subastas[obra.slug]} /> : <p><T>Subasta todavía no publicada</T></p>}
                 </div>
                 <Link href={`/obra/${obra.slug}#ofertar`} className="sala-texto mt-2"><T>Ver ofertas</T><span className="sr-only"> <T>de</T> {obra.titulo}</span></Link>
@@ -160,7 +160,7 @@ async function Portada() {
                 <T>Cómo funciona</T>
               </h2>
               <p className="mt-4 max-w-prose text-lg leading-relaxed text-tinta-2">
-                <T>Las ofertas se hacen en USDC sobre Stellar Testnet. El depósito queda en el contrato de la muestra,
+                <T>Las ofertas se hacen en USDC sobre la red de prueba de Stellar. El depósito queda en el contrato de la muestra,
                 el reembolso se ejecuta cuando otra oferta lo supera y la liquidación reparte el pago final.</T>
               </p>
               <ol className="mt-10 grid gap-x-10 gap-y-9 sm:grid-cols-2">
@@ -188,7 +188,7 @@ async function Portada() {
                   <T>Ver la hoja de QR para imprimir</T>
                 </Link>
                 <p className="mt-5 text-sm leading-relaxed text-tinta-2">
-                  <T>En esta demo los USDC son de prueba. Cada movimiento queda verificable en Stellar Testnet y puede
+                  <T>En esta demo los USDC son de prueba. Cada movimiento queda verificable en la red de prueba de Stellar y puede
                   auditarse desde la ficha de la obra.</T>
                 </p>
               </div>

@@ -149,7 +149,7 @@ export async function POST(request: NextRequest) {
 
   const address = readAddress(body);
   if (!address || !StrKey.isValidEd25519PublicKey(address)) {
-    return error(400, "La dirección no es válida. Conectá tu wallet y probá de nuevo.");
+    return error(400, "La dirección no es válida. Entrá a tu cuenta y probá de nuevo.");
   }
 
   const distributor = distributorKeypair();

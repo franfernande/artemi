@@ -421,7 +421,7 @@ export function toOnboardingError(error: unknown, fallback: string): OnboardingE
     lower.includes("user closed") ||
     lower.includes("closed the modal")
   ) {
-    return new OnboardingError("Cancelaste la firma en tu wallet. No se envió nada; tocá el botón otra vez y aceptá la firma para continuar.", {
+    return new OnboardingError("Cancelaste la confirmación. No se envió nada; tocá el botón otra vez y aceptá para continuar.", {
       categoria: "cancelado",
     });
   }
@@ -435,7 +435,7 @@ export function toOnboardingError(error: unknown, fallback: string): OnboardingE
     });
   }
   if (lower.includes("network") && lower.includes("passphrase")) {
-    return new OnboardingError("La wallet parece estar en otra red. Cambiala a la red de prueba y probá de nuevo.", { categoria: "config" });
+    return new OnboardingError("Tu billetera parece estar en otra red. Cambiala a la red de prueba y probá de nuevo.", { categoria: "config" });
   }
   return new OnboardingError(`${fallback} Probá de nuevo en unos segundos.`);
 }

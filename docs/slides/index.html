@@ -3,22 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Artemi · Pitch · Sin Coordenadas 2026</title>
+<title>Artemi · Pitch · El que gana, ya pagó</title>
 <style>
+  /* Mismas fuentes y paleta que el video de demo (artemidemo/src/theme.ts) · fuentes SIL OFL en ./fonts. */
+  @font-face { font-family: "EB Garamond"; font-weight: 400; font-style: normal; src: url("fonts/EBGaramond-400.ttf") format("truetype"); }
+  @font-face { font-family: "EB Garamond"; font-weight: 500; font-style: normal; src: url("fonts/EBGaramond-500.ttf") format("truetype"); }
+  @font-face { font-family: "EB Garamond"; font-weight: 600; font-style: normal; src: url("fonts/EBGaramond-600.ttf") format("truetype"); }
+  @font-face { font-family: "EB Garamond"; font-weight: 400; font-style: italic; src: url("fonts/EBGaramond-400-italic.ttf") format("truetype"); }
+  @font-face { font-family: "EB Garamond"; font-weight: 500; font-style: italic; src: url("fonts/EBGaramond-500-italic.ttf") format("truetype"); }
+  @font-face { font-family: "EB Garamond"; font-weight: 600; font-style: italic; src: url("fonts/EBGaramond-600-italic.ttf") format("truetype"); }
+  @font-face { font-family: "Public Sans"; font-weight: 400; src: url("fonts/PublicSans-400.ttf") format("truetype"); }
+  @font-face { font-family: "Public Sans"; font-weight: 500; src: url("fonts/PublicSans-500.ttf") format("truetype"); }
+  @font-face { font-family: "Public Sans"; font-weight: 600; src: url("fonts/PublicSans-600.ttf") format("truetype"); }
+  @font-face { font-family: "Public Sans"; font-weight: 700; src: url("fonts/PublicSans-700.ttf") format("truetype"); }
+  @font-face { font-family: "Geist Mono"; font-weight: 400; src: url("fonts/GeistMono-400.ttf") format("truetype"); }
+  @font-face { font-family: "Geist Mono"; font-weight: 500; src: url("fonts/GeistMono-500.ttf") format("truetype"); }
+  @font-face { font-family: "Geist Mono"; font-weight: 600; src: url("fonts/GeistMono-600.ttf") format("truetype"); }
   :root {
-    --cal: #f2ede4;
-    --cal-2: #e9e2d6;
-    --tinta: #1e1b18;
+    --cal: #f5f2ea;
+    --cal-2: #e8e5da;
+    --tinta: #292722;
     --tinta-2: #4a443d;
-    --piedra: #8a8279;
+    --piedra: #69675f;
     --linea: #d6cdbf;
-    --malbec: #6e1a37;
+    --malbec: #701c39;
     --malbec-2: #8f2a4c;
     --ocre: #b8863b;
     --noche: #141210;
-    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
-    --sans: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
-    --mono: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+    --serif: "EB Garamond", Georgia, serif;
+    --sans: "Public Sans", system-ui, sans-serif;
+    --mono: "Geist Mono", ui-monospace, Consolas, monospace;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; background: #0d0c0b; color: var(--tinta); overflow: hidden; }
@@ -154,6 +168,9 @@
       linear-gradient(var(--malbec), var(--malbec)) bottom right / 46px 6px no-repeat,
       linear-gradient(var(--malbec), var(--malbec)) bottom right / 6px 46px no-repeat;
   }
+  .qr-real { margin: 0; width: 400px; text-align: center; }
+  .qr-real img { display: block; width: 400px; height: 400px; image-rendering: pixelated; }
+  .qr-real figcaption { margin-top: 18px; font: 500 15px/1.4 var(--mono); color: var(--malbec); white-space: nowrap; }
   .s-demo h2 { font-size: 96px; }
   .s-demo .cartela { margin-top: 44px; background: #1f1b18; border-color: #3a332d; color: #cfc6b8; width: 520px; }
   .s-demo .cartela .t, .s-demo .cartela .a { color: #efe8dc; }
@@ -207,6 +224,49 @@
   .epigrafe { max-width: 420px; text-align: right; font: italic 400 19px/1.45 var(--serif); color: var(--tinta-2); }
   .epigrafe span { display: block; margin-top: 8px; font: 600 11px/1 var(--sans); font-style: normal; letter-spacing: .22em; text-transform: uppercase; color: var(--piedra); }
 
+  /* ---------- pitch 28/11: piezas nuevas ---------- */
+  .interesados { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .interesados span { background: #fff; border: 1px solid var(--linea); border-radius: 16px 16px 16px 4px; padding: 9px 14px; font-size: 17px; color: var(--tinta-2); box-shadow: 0 10px 20px -16px rgba(0,0,0,.4); }
+  .publicos { grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 64px; }
+  .publicos .eje h3 { font-size: 50px; }
+  .beneficios { margin-top: 54px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .beneficio { border-top: 2px solid var(--tinta); padding-top: 22px; }
+  .beneficio .k { font: italic 400 38px/1.05 var(--serif); color: var(--tinta); margin-bottom: 14px; }
+  .beneficio.destacado { border-top-color: var(--malbec); }
+  .beneficio.destacado .k { color: var(--malbec); }
+  .beneficio p { font-size: 20px; line-height: 1.5; color: var(--tinta-2); }
+  .puja { position: absolute; left: 112px; right: 112px; bottom: 96px; display: flex; align-items: center; gap: 18px; padding-top: 24px; border-top: 1px solid var(--linea); }
+  .puja .lbl { font: 600 12px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--piedra); margin-right: 14px; }
+  .puja .paso-p { font: 500 22px/1 var(--mono); padding: 14px 20px; border: 1.5px solid var(--tinta); border-radius: 999px; }
+  .puja .paso-p.gana { background: var(--malbec); border-color: var(--malbec); color: #fff; }
+  .puja .flecha { font: 400 30px/1 var(--serif); color: var(--piedra); }
+  .ingresos { margin-top: 64px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+  .ingreso { min-height: 420px; border: 1px solid rgba(239,232,220,.16); border-top: 3px solid var(--ocre); padding: 38px 34px 36px; background: rgba(255,255,255,.03); }
+  .ingreso .nro { font: italic 400 26px/1 var(--serif); color: var(--ocre); }
+  .ingreso h3 { font: 400 54px/1.05 var(--serif); color: #f6efe3; margin: 16px 0 16px; }
+  .ingreso .clave { font: 600 26px/1.35 var(--sans); color: #efe8dc; }
+  .ingreso p { font-size: 21px; line-height: 1.5; color: #cfc6b8; margin-top: 10px; }
+  .chips { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .chips span { font: 600 13px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; padding: 11px 15px; border: 1.5px solid var(--ocre); border-radius: 999px; color: #efe8dc; }
+  .reventa { margin-top: 20px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font: 600 14px/1 var(--sans); color: #efe8dc; }
+  .reventa span { padding: 10px 12px; border-radius: 8px; background: rgba(184,134,59,.18); }
+  .reventa i { font-style: normal; color: var(--ocre); }
+  .dark .stack { color: #a59c8f; }
+  .legal { margin-top: 70px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+  .pilar { border-top: 2px solid var(--malbec); padding-top: 22px; }
+  .pilar .k { font: italic 400 48px/1.05 var(--serif); color: var(--malbec); margin-bottom: 16px; }
+  .pilar p { font-size: 26px; line-height: 1.5; color: var(--tinta-2); }
+  .pilar p b { color: var(--tinta); font-weight: 600; }
+  .leyes { position: absolute; left: 112px; right: 112px; bottom: 84px; padding-top: 20px; border-top: 1px solid var(--linea); font-size: 15px; line-height: 1.55; color: var(--piedra); }
+  .s-final { display: grid; grid-template-columns: 1fr 560px; gap: 90px; align-items: center; margin-top: 30px; }
+  .dos-r { margin-top: 10px; grid-template-columns: 1fr 1fr; }
+  .cierre-marca h1 { font-size: 168px; }
+  .cierre-marca .lema { margin-top: 24px; font: italic 400 54px/1.15 var(--serif); color: var(--tinta); }
+  .cierre-marca .lema em { color: var(--malbec); }
+  .cierre-marca .url { margin-top: 26px; font: 500 22px/1 var(--mono); color: var(--malbec); }
+  .final .meta { display: flex; gap: 40px; font-size: 17px; color: var(--tinta-2); }
+  .final .meta div span { display: block; font: 600 12px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--piedra); margin-bottom: 8px; }
+
   /* ---------- pie común ---------- */
   .folio { position: absolute; bottom: 30px; left: 112px; right: 112px; display: flex; justify-content: space-between; font: 600 12px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--piedra); }
 
@@ -214,7 +274,7 @@
   .ui { position: fixed; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 5; }
   .ui .bar { height: 3px; background: rgba(0,0,0,.06); }
   .ui .bar i { display: block; height: 100%; width: 0; background: var(--ocre); transition: width .35s ease; }
-  .ui .hint { position: fixed; right: 18px; bottom: 14px; padding: 8px 12px; border-radius: 6px; background: rgba(20,18,16,.82); color: #e9e1d4; font: 500 12px/1 var(--sans); letter-spacing: .06em; transition: opacity .6s ease; }
+  .ui .hint { position: fixed; left: 50%; transform: translateX(-50%); white-space: nowrap; bottom: 14px; padding: 8px 12px; border-radius: 6px; background: rgba(20,18,16,.82); color: #e9e1d4; font: 500 12px/1 var(--sans); letter-spacing: .06em; transition: opacity .6s ease; }
   .ui.quiet .hint { opacity: 0; }
   .notes { display: none; }
   .notes-panel {
@@ -243,80 +303,17 @@
 <div class="viewport">
 <main class="stage" id="stage">
 
-  <!-- I · PORTADA -->
-  <section class="slide" aria-label="Sala I: Artemi">
-    <div class="sala"><b>I</b>Portada</div>
-    <div class="marca">Sin Coordenadas · Eje I Arte</div>
-    <div class="s-portada">
-      <div>
-        <p class="kicker">Subastas de arte en vivo · Stellar</p>
-        <h1>Arte<em>mi</em></h1>
-        <p class="lema">La obra cuelga en la pared.<br><em>La puja vive en la cadena.</em></p>
-        <div class="meta">
-          <div><span>Equipo</span>Fran Fernández · Antonio Chocobar · Sebastián Villarreal</div>
-        </div>
-        <div class="meta" style="margin-top:22px">
-          <div><span>Hackathon</span>Sin Coordenadas | Argentina · BAF × Stellar · FLAT 2026</div>
-          <div><span>Territorio</span>Mendoza</div>
-        </div>
-      </div>
-      <div class="obra">
-        <div class="marco"><div class="paspartu">
-          <svg viewBox="0 0 400 470" role="img" aria-label="Ilustración: la cordillera al atardecer con una hilera de bloques sobre el horizonte">
-            <defs>
-              <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#3b1424"/><stop offset=".55" stop-color="#8f2a4c"/><stop offset="1" stop-color="#d9a15a"/>
-              </linearGradient>
-              <linearGradient id="valle" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#4b2a20"/><stop offset="1" stop-color="#1e1512"/>
-              </linearGradient>
-            </defs>
-            <rect width="400" height="470" fill="url(#cielo)"/>
-            <circle cx="262" cy="196" r="62" fill="#f0c27a" opacity=".95"/>
-            <polygon points="0,300 60,214 104,262 160,170 214,250 262,196 318,262 360,226 400,268 400,330 0,330" fill="#5a1f33"/>
-            <polygon points="160,170 178,196 168,198 150,186" fill="#f2ede4" opacity=".85"/>
-            <polygon points="60,214 74,234 52,226" fill="#f2ede4" opacity=".7"/>
-            <polygon points="0,318 80,262 140,300 210,248 290,300 350,272 400,296 400,340 0,340" fill="#2f1520"/>
-            <g fill="#f2ede4">
-              <rect x="40" y="326" width="22" height="14"/><rect x="78" y="326" width="22" height="14"/><rect x="116" y="326" width="22" height="14"/>
-              <rect x="154" y="326" width="22" height="14"/><rect x="192" y="326" width="22" height="14"/><rect x="230" y="326" width="22" height="14"/>
-              <rect x="268" y="326" width="22" height="14"/><rect x="306" y="326" width="22" height="14"/><rect x="344" y="326" width="22" height="14" fill="#f0c27a"/>
-            </g>
-            <g stroke="#f2ede4" stroke-width="2" opacity=".85"><line x1="62" y1="333" x2="78" y2="333"/><line x1="100" y1="333" x2="116" y2="333"/><line x1="138" y1="333" x2="154" y2="333"/><line x1="176" y1="333" x2="192" y2="333"/><line x1="214" y1="333" x2="230" y2="333"/><line x1="252" y1="333" x2="268" y2="333"/><line x1="290" y1="333" x2="306" y2="333"/><line x1="328" y1="333" x2="344" y2="333"/></g>
-            <rect y="340" width="400" height="130" fill="url(#valle)"/>
-            <g stroke="#6d7a3a" stroke-width="3" opacity=".9">
-              <line x1="200" y1="348" x2="-60" y2="470"/><line x1="200" y1="348" x2="20" y2="470"/><line x1="200" y1="348" x2="100" y2="470"/>
-              <line x1="200" y1="348" x2="180" y2="470"/><line x1="200" y1="348" x2="260" y2="470"/><line x1="200" y1="348" x2="340" y2="470"/>
-              <line x1="200" y1="348" x2="420" y2="470"/><line x1="200" y1="348" x2="500" y2="470"/>
-            </g>
-          </svg>
-        </div></div>
-        <div class="cartela">
-          <div class="t">Cordillera, puja abierta</div>
-          <div><span class="a">Artemi</span>, 2026</div>
-          <div>Vector sobre pantalla. Los Andes, los viñedos y una cadena de bloques sobre el horizonte.</div>
-          <div class="n">Ilustración del equipo · no es una obra en subasta</div>
-        </div>
-      </div>
-    </div>
-    <div class="folio"><span>Artemi</span><span>I / VIII</span></div>
-    <aside class="notes">
-      <p>Artemi convierte cada obra de una muestra en una subasta con respaldo real: ofertar es depositar, perder es recuperar la plata al instante y ganar significa que el pago ya está depositado y se liquida solo.</p>
-      <p>La obra cuelga en la pared. La puja vive en la cadena. Somos Fran Fernández, Antonio Chocobar y Sebastián Villarreal.</p>
-    </aside>
-  </section>
-
-  <!-- II · PROBLEMA -->
-  <section class="slide" aria-label="Sala II: El problema">
-    <div class="sala"><b>II</b>El problema</div>
-    <div class="marca">Problema real</div>
+  <!-- I · PROBLEMA -->
+  <section class="slide" aria-label="Sala I: El problema">
+    <div class="sala"><b>I</b>El problema</div>
+    <div class="marca">Artemi · Subastas de arte</div>
     <div class="s-problema">
       <div>
-        <p class="kicker">Remates informales en Mendoza</p>
+        <p class="kicker">Remates por Instagram o a mano alzada</p>
         <h2>A la una, a las dos,<br>a las tres… <em>¿y el pago?</em></h2>
-        <p class="lead" style="margin-top:34px">Muchos remates de arte se hacen por comentarios de Instagram o a mano alzada. Quien gana no siempre paga, y la artista queda persiguiendo una transferencia.</p>
+        <p class="lead" style="margin-top:30px">Quien gana no siempre paga: el artista o el taller queda persiguiendo una transferencia.</p>
         <p class="cita">«La promesa de compra no vale nada; solo vale la plata en la cuenta.»</p>
-        <p class="dato"><span class="todo">[COMPLETAR: dato de docs/validacion.md — caso o cifra de impago]</span></p>
+        <p class="lead" style="margin-top:30px;font-size:26px">Y si la obra tiene varios interesados, la artista queda en el medio: <em class="serif" style="font-style:italic;color:var(--malbec)">decidir a quién vender o negociar uno por uno.</em></p>
       </div>
       <div>
         <div class="hilo" aria-label="Ilustración de un remate por comentarios">
@@ -324,214 +321,230 @@
           <div class="com"><i>@usuaria_1</i><span>ofrezco 50</span></div>
           <div class="com"><i>@usuario_2</i><span>60!</span></div>
           <div class="com"><i>@usuaria_3</i><span>80 y la cierro</span></div>
-          <div class="com fin"><i>@taller</i><span>¡Adjudicada a @usuaria_3! Te escribo por privado</span></div>
+          <div class="com fin"><i>@taller</i><span>¡Adjudicada! Te escribo por privado</span></div>
           <div class="com silencio">visto · 3 días sin respuesta</div>
         </div>
-        <p class="nota-ilu">Ilustración: cuentas y montos ficticios.</p>
+        <div class="interesados" aria-label="Mensajes de varios interesados">
+          <span>¿Me la reservás?</span><span>¿Sigue disponible?</span><span>¿Hacés precio?</span><span>Yo pago más</span>
+        </div>
+        <p class="nota-ilu">Ilustración: cuentas, mensajes y montos ficticios.</p>
       </div>
     </div>
-    <div class="folio"><span>Artemi</span><span>II / VIII</span></div>
+    <div class="folio"><span>Artemi</span><span>I / VIII</span></div>
     <aside class="notes">
-      <p>En Mendoza, muchos remates de arte se hacen por Instagram o a mano alzada. Después, quien gana no siempre paga: la artista o el taller queda persiguiendo una transferencia. La promesa de compra no vale nada; solo vale la plata en la cuenta.</p>
-      <p>[COMPLETAR: si hay evidencia validada, citarla acá — dato o testimonio de docs/validacion.md]</p>
+      <p>Muchos remates de arte se hacen por Instagram o a mano alzada. Después, quien gana no siempre paga: el artista o el taller queda persiguiendo una transferencia. La promesa de compra no vale nada; solo vale la plata en la cuenta.</p>
+      <p>Además, cuando una obra está en exposición puede tener varios interesados: queda en manos del artista decidir a quién vender, o negociar y elegir al mejor postor.</p>
     </aside>
   </section>
 
-  <!-- III · EJES -->
-  <section class="slide" aria-label="Sala III: Para quién y conexión con los ejes">
-    <div class="sala"><b>III</b>Para quién</div>
-    <div class="marca">Conexión con los ejes</div>
-    <p class="kicker">Nace del arte</p>
-    <h2>Para artistas, talleres y espacios culturales de Mendoza que <em>rematan obra en sus muestras.</em></h2>
-    <div class="ejes">
+  <!-- II · PARA QUIÉN -->
+  <section class="slide" aria-label="Sala II: Para quién">
+    <div class="sala"><b>II</b>Para quién</div>
+    <div class="marca">Nace del arte</div>
+    <p class="kicker">Nuestro público</p>
+    <h2>Para quienes <em>venden obra durante una muestra.</em></h2>
+    <div class="ejes publicos">
       <div class="eje principal">
-        <div class="num">Eje I</div>
-        <h3>Arte</h3>
-        <p>Vende obra real de una muestra real. La artista cobra una oferta ganadora que ya está paga. Si le sacás el arte, no queda nada que rematar.</p>
-        <span class="tag">Eje principal</span>
+        <div class="num">01</div>
+        <h3>Artistas</h3>
+        <p>Cuelgan su obra en una muestra y quieren venderla al mejor precio, cobrando una oferta que ya está paga.</p>
       </div>
-      <div class="eje eco">
-        <div class="num">Eje II</div>
-        <h3>Memoria</h3>
-        <p>Cada puja y cada venta quedan registradas en la cadena: la historia de la obra empieza con un registro que nadie puede borrar.</p>
-        <span class="tag">Eco</span>
+      <div class="eje principal">
+        <div class="num">02</div>
+        <h3>Talleres</h3>
+        <p>Rematan la obra de su gente sin salir a perseguir transferencias después del remate.</p>
       </div>
-      <div class="eje eco">
-        <div class="num">Eje III</div>
-        <h3>Territorio</h3>
-        <p>Hecho para la escena local: el reparto fijo deja una parte para el espacio cultural que sostiene la muestra.</p>
-        <span class="tag">Eco</span>
+      <div class="eje principal">
+        <div class="num">03</div>
+        <h3>Espacios culturales</h3>
+        <p>Son quienes venden: cargan la obra, fijan el reparto con la artista y coordinan la entrega.</p>
       </div>
     </div>
     <div class="pregunta">
       <p class="q">«¿Qué cambia para una persona o comunidad concreta cuando esto existe?»<span>La pregunta de Sin Coordenadas</span></p>
       <p class="r">La artista cobra lo que ganó, <em>sin salir a perseguir a nadie.</em></p>
     </div>
-    <div class="folio"><span>Artemi</span><span>III / VIII</span></div>
+    <div class="folio"><span>Artemi</span><span>II / VIII</span></div>
     <aside class="notes">
-      <p>Es para artistas, talleres y espacios culturales de Mendoza que venden obra durante una muestra. Nace de obra física y de una comunidad concreta: sin el eje Arte, este proyecto no tiene sentido.</p>
-      <p>Además toca los otros dos ejes: cada venta deja un registro verificable, que es memoria de la obra, y el reparto sostiene al espacio cultural del territorio.</p>
+      <p>Es para artistas, talleres y espacios culturales que venden obras durante una muestra.</p>
     </aside>
   </section>
 
-  <!-- IV · RECORRIDO -->
-  <section class="slide" aria-label="Sala IV: Cómo funciona">
-    <div class="sala"><b>IV</b>El recorrido</div>
-    <div class="marca">La idea</div>
-    <p class="kicker">Cómo funciona</p>
-    <h2>Cuatro pasos, <em>del QR al cobro.</em></h2>
+  <!-- III · SOLUCIÓN -->
+  <section class="slide" aria-label="Sala III: La solución">
+    <div class="sala"><b>III</b>La solución</div>
+    <div class="marca">Por eso hicimos Artemi</div>
+    <p class="kicker">Cada obra, su QR y su subasta</p>
+    <h2>Ofertar es depositar, <em>no prometer.</em></h2>
     <div class="riel">
       <div class="paso">
         <div class="ico"><svg viewBox="0 0 48 48"><rect x="6" y="6" width="14" height="14"/><rect x="28" y="6" width="14" height="14"/><rect x="6" y="28" width="14" height="14"/><path d="M28 28h6v6h-6zM38 28h4M28 40h4M36 36h6v6"/></svg></div>
         <div class="nn">01</div>
-        <h3>Escaneás el QR</h3>
-        <p>La ficha abre en el celu, sin instalar nada: obra, puja actual y cierre.</p>
+        <h3>Un QR por obra</h3>
+        <p>Al lado del cuadro, con su propia subasta.</p>
+      </div>
+      <div class="paso">
+        <div class="ico"><svg viewBox="0 0 48 48"><rect x="14" y="5" width="20" height="38" rx="4"/><path d="M21 37h6"/></svg></div>
+        <div class="nn">02</div>
+        <h3>Desde el celular</h3>
+        <p>Lo escaneás y ofertás, sin instalar nada.</p>
+      </div>
+      <div class="paso">
+        <div class="ico"><svg viewBox="0 0 48 48"><path d="M16 38c-2-4-3-8-3-13a11 11 0 0 1 22 0c0 3-1 6-2 8"/><path d="M20 40c-1-4-2-9-2-15a6 6 0 0 1 12 0c0 6-1 10-3 14"/><path d="M24 25c0 6-1 11-3 16"/></svg></div>
+        <div class="nn">03</div>
+        <h3>Entrás con tu huella</h3>
+        <p>La cuenta se crea sola.</p>
       </div>
       <div class="paso">
         <div class="ico"><svg viewBox="0 0 48 48"><path d="M8 18h32v22H8z"/><path d="M14 18v-6h20v6"/><circle cx="24" cy="29" r="5"/></svg></div>
-        <div class="nn">02</div>
-        <h3>Ofertar es depositar</h3>
-        <p>Tus USDC quedan en el contrato. No es una promesa: es plata que ya está.</p>
-      </div>
-      <div class="paso">
-        <div class="ico"><svg viewBox="0 0 48 48"><path d="M38 20a14 14 0 1 0 2 10"/><path d="M40 10v10H30"/></svg></div>
-        <div class="nn">03</div>
-        <h3>Si te superan, vuelve</h3>
-        <p>El reembolso viaja en la misma transacción que la oferta nueva.</p>
-      </div>
-      <div class="paso">
-        <div class="ico"><svg viewBox="0 0 48 48"><path d="M24 8v32"/><path d="M10 16h28"/><path d="M10 16l-5 12h10zM38 16l-5 12h10z"/><path d="M16 40h16"/></svg></div>
         <div class="nn">04</div>
-        <h3>Al cierre, se reparte</h3>
-        <p>Artista y espacio cobran solos, con el porcentaje fijado antes de empezar.</p>
+        <h3>Ofertar es depositar</h3>
+        <p>La plata queda en el contrato de la subasta.</p>
       </div>
     </div>
-    <p class="remate">Para la artista, <em>la oferta ganadora ya está paga.</em></p>
+    <p class="remate">Si te superan, <em>tu plata vuelve al instante.</em></p>
+    <div class="folio"><span>Artemi</span><span>III / VIII</span></div>
+    <aside class="notes">
+      <p>Por eso hicimos Artemi. Cada obra tiene un QR y su propia subasta. Lo escaneás y ofertás desde el celular, sin instalar nada. Entrás con tu huella y la cuenta se crea sola. La clave: en Artemi, ofertar es depositar, no prometer. Si te superan, tu plata vuelve al instante.</p>
+    </aside>
+  </section>
+
+  <!-- IV · BENEFICIOS PARA LA ARTISTA -->
+  <section class="slide" aria-label="Sala IV: Para la artista">
+    <div class="sala"><b>IV</b>Para la artista</div>
+    <div class="marca">Beneficios</div>
+    <p class="kicker">Con Artemi, para la artista</p>
+    <h2>La oferta ganadora <em>ya está paga.</em></h2>
+    <div class="beneficios">
+      <div class="beneficio destacado"><div class="k">Ya está paga</div><p>La oferta que gana está depositada desde el momento en que se hizo. No hay que cobrarle a nadie.</p></div>
+      <div class="beneficio"><div class="k">Mejor precio</div><p>La puja sube sola hasta el precio más alto que alguien está dispuesto a pagar.</p></div>
+      <div class="beneficio"><div class="k">No negocia ni elige</div><p>Gana la oferta más alta, con las mismas reglas para todos. No hay que decidir a quién vender.</p></div>
+      <div class="beneficio"><div class="k">Reparto fijo</div><p>El porcentaje para la artista y para el espacio queda fijado antes de la primera oferta.</p></div>
+    </div>
+    <div class="puja" aria-label="La puja del caso real: de 50 a 55 USDC">
+      <span class="lbl">La puja del caso real</span>
+      <span class="paso-p">50 USDC</span><span class="flecha">→</span><span class="paso-p gana">55 USDC · ya está paga</span>
+    </div>
     <div class="folio"><span>Artemi</span><span>IV / VIII</span></div>
     <aside class="notes">
-      <p>Son cuatro pasos. Escaneás el QR y abrís la ficha. Ofertar es depositar USDC, no prometer. Si te superan, el contrato te devuelve lo tuyo en la misma transacción. Al cerrar, liquida solo con el reparto fijo entre artista y espacio. Para la artista, la oferta ganadora ya está paga.</p>
+      <p>Con Artemi, para la artista, la oferta ganadora ya está paga, y además la vendió al mejor precio.</p>
     </aside>
   </section>
 
-  <!-- V · DEMO -->
-  <section class="slide dark" aria-label="Sala V: Demo en vivo">
-    <div class="sala"><b>V</b>Sala de remate</div>
-    <div class="marca">Demo en vivo</div>
-    <div class="s-demo">
-      <div class="marco"><div class="paspartu"><div class="qr">QR de la obra<br><br>[COMPLETAR: QR generado desde /qr]</div></div></div>
-      <div>
-        <p class="kicker">Ahora, en vivo</p>
-        <h2>Escaneá <em>y ofertá.</em></h2>
-        <div class="cartela">
-          <div class="t"><span class="todo">[COMPLETAR: título de la obra real]</span></div>
-          <div><span class="a"><span class="todo">[COMPLETAR: artista]</span></span></div>
-          <div style="margin-top:6px">Puja en vivo · Stellar Testnet · USDC de prueba</div>
-          <div class="n">artemi-arte.vercel.app</div>
-        </div>
-        <div class="dos">
-          <div><b>Subasta abierta</b>Ofertamos, nos superan y la plata vuelve al instante.</div>
-          <div><b>Subasta ya cerrada</b>La liquidamos y vemos el reparto en la cadena.</div>
-        </div>
-      </div>
-    </div>
-    <div class="folio"><span>Artemi</span><span>V / VIII</span></div>
-    <aside class="notes">
-      <p>Cada obra tiene su QR. Lo escaneás y entrás a la ficha sin instalar nada. Acá se ve la obra, cuánto falta y desde qué monto se puede ofertar.</p>
-      <p>Ofertar no es prometer: es depositar. Los USDC quedan respaldados en el contrato. Ahora entra otra oferta. El punto clave: si te superan, no tenés que pedir nada. Tu plata vuelve en la misma transacción.</p>
-      <p>Mientras esta subasta sigue abierta, acá hay otra que ya cerró: cualquiera puede liquidarla. No hace falta perseguir al ganador. Al liquidar, el contrato reparte lo recaudado con el porcentaje fijado antes de empezar. Acá se verifica en la cadena cuánto cobró la artista y cuánto cobró el espacio.</p>
-      <p>Recorrido completo y plan B: docs/demo.md.</p>
-    </aside>
-  </section>
-
-  <!-- VI · POR QUÉ STELLAR -->
-  <section class="slide" aria-label="Sala VI: Por qué Stellar">
-    <div class="sala"><b>VI</b>La técnica</div>
-    <div class="marca">Ejecución técnica</div>
-    <p class="kicker">Por qué Stellar</p>
-    <h2>Lo que una planilla no da:<br><em>la plata ya está.</em></h2>
-    <div class="razones">
-      <div class="razon"><div class="k">USDC</div><h3>Respaldo real</h3><p>La puja se respalda con un activo estable, no con un número en una base de datos.</p></div>
-      <div class="razon"><div class="k">Un contrato</div><h3>Custodia, devuelve, reparte</h3><p>Escrow, reembolso al superado y liquidación en un solo contrato Soroban, sin intermediario.</p></div>
-      <div class="razon"><div class="k">Segundos</div><h3>Rápido y barato</h3><p>Confirmación en segundos y fees mínimos: condición para devolver ofertas al instante en una sala llena.</p></div>
-      <div class="razon"><div class="k">Verificable</div><h3>Auditable por cualquiera</h3><p>Cada oferta, reembolso y reparto queda en la cadena, con eventos públicos.</p></div>
-    </div>
-    <div class="sellos">
-      <span class="sello v">Contrato en Testnet</span><span class="sello">21 tests en verde</span><span class="sello">Anti-sniping</span><span class="sello">Reembolso pendiente</span><span class="sello">WASM verificado</span>
-    </div>
-    <p class="stack">Rust + soroban-sdk 30 · Stellar CLI 30 · Next.js + Stellar Wallets Kit · USDC vía Stellar Asset Contract</p>
-    <div class="folio"><span>Artemi</span><span>VI / VIII</span></div>
-    <aside class="notes">
-      <p>Stellar da lo que una planilla no da: USDC, confirmación en segundos con fees mínimos y un contrato verificable que custodia, devuelve y reparte en un solo flujo.</p>
-      <p>Si preguntan: anti-sniping significa que una oferta cuando faltan menos de 300 segundos corre el cierre a 300 segundos después de esa oferta. Reembolso pendiente significa que si una devolución no puede completarse, la subasta no se bloquea: el monto queda registrado y se reclama con claim_refund.</p>
-    </aside>
-  </section>
-
-  <!-- VII · PROCEDENCIA -->
-  <section class="slide s-proc" aria-label="Sala VII: Registro de procedencia">
-    <div class="sala"><b>VII</b>Procedencia</div>
+  <!-- V · CASO REAL -->
+  <section class="slide s-proc" aria-label="Sala V: Un caso real en Testnet">
+    <div class="sala"><b>V</b>Un caso real</div>
     <div class="marca">Prueba verificable</div>
-    <p class="kicker">Smoke test real · Stellar Testnet · subasta 3</p>
-    <h2>Toda obra tiene su historia.<br><em>Esta quedó en la cadena.</em></h2>
+    <p class="kicker">Stellar Testnet · subasta 5 · USDC de prueba</p>
+    <h2>Un caso real <em>en la red de prueba.</em></h2>
     <table class="registro">
       <thead><tr><th>Asiento</th><th>Acto</th><th>Resultado</th><th>Transacción</th></tr></thead>
       <tbody>
-        <tr><td>i.</td><td class="acto">Se abre la subasta</td><td>Precio mínimo 10 USDC, incremento 1 USDC, reparto 80 / 20.</td><td class="tx"><a href="https://stellar.expert/explorer/testnet/tx/1149ae4cfa9b6af3cbdb8753a2b49c936443f4f58691bb7253bbdc74fcce3fa6" title="1149ae4cfa9b6af3cbdb8753a2b49c936443f4f58691bb7253bbdc74fcce3fa6">1149ae4c…ce3fa6</a></td></tr>
-        <tr><td>ii.</td><td class="acto">Oferta de 10 USDC</td><td>Depositada en el contrato. Una oferta menor al incremento fue rechazada.</td><td class="tx"><a href="https://stellar.expert/explorer/testnet/tx/d590324ba04324225b8c3141fc9b5fedf7900d30f3b3651e563d5ebe8c5ddf9c" title="d590324ba04324225b8c3141fc9b5fedf7900d30f3b3651e563d5ebe8c5ddf9c">d590324b…5ddf9c</a></td></tr>
-        <tr><td>iii.</td><td class="acto">Oferta de 12 USDC</td><td>Quien ofertó 10 recuperó exactamente sus 10 USDC en la misma transacción.</td><td class="tx"><a href="https://stellar.expert/explorer/testnet/tx/490b3cf06e07543f3524a0f9195843fac1567c545db56a062c27761e68eaef1e" title="490b3cf06e07543f3524a0f9195843fac1567c545db56a062c27761e68eaef1e">490b3cf0…eaef1e</a></td></tr>
-        <tr><td>iv.</td><td class="acto">Liquidación</td><td>9,6 USDC para la artista y 2,4 para el espacio. El contrato quedó en cero; una segunda liquidación fue rechazada.</td><td class="tx"><a href="https://stellar.expert/explorer/testnet/tx/f2b18805b61449fe56fa073be19ef92315a9b3facbf21369fd65a10ce4f07ac2" title="f2b18805b61449fe56fa073be19ef92315a9b3facbf21369fd65a10ce4f07ac2">f2b18805…f07ac2</a></td></tr>
+        <tr><td>i.</td><td class="acto">Lucía ofrece 50 USDC</td><td>Quedan depositados en el contrato.</td><td class="tx"><a href="https://stellar.expert/explorer/testnet/tx/ad25c955e2758b932eb742cab149f33977367e2fba9caf0fee274e65652592c3" title="ad25c955e2758b932eb742cab149f33977367e2fba9caf0fee274e65652592c3">ad25c955…2592c3</a></td></tr>
+        <tr><td>ii.</td><td class="acto">Martín ofrece 55 USDC</td><td>En esa misma transacción, a Lucía le vuelven sus 50.</td><td class="tx"><a href="https://stellar.expert/explorer/testnet/tx/de35d34722ac8f63cd1faa478c98986c7672f1f16f3146cbdcdaabe330bf7ded" title="de35d34722ac8f63cd1faa478c98986c7672f1f16f3146cbdcdaabe330bf7ded">de35d347…bf7ded</a></td></tr>
+        <tr><td>iii.</td><td class="acto">Liquidación</td><td>El contrato reparte solo: 44 USDC para la artista y 11 para el espacio.</td><td class="tx"><a href="https://stellar.expert/explorer/testnet/tx/040ae1679a2f9b6a0f5a0995cec681a33167a89a103ca63ac9ad6f8a22d22685" title="040ae1679a2f9b6a0f5a0995cec681a33167a89a103ca63ac9ad6f8a22d22685">040ae167…d22685</a></td></tr>
       </tbody>
     </table>
     <div class="pie-proc">
-      <span>Anti-sniping: las ofertas cerca del cierre lo corrieron de 1795801044 a 1795801289 (Unix).</span>
-      <span>Contrato <a href="https://stellar.expert/explorer/testnet/contract/CDX6G3F5DS2NUFFXZJ5XQSFHPTG6EKXY5GONXKLFLPNW6U7SVEPZ2RLJ" title="CDX6G3F5DS2NUFFXZJ5XQSFHPTG6EKXY5GONXKLFLPNW6U7SVEPZ2RLJ">CDX6G3F5…PZ2RLJ</a></span>
+      <span>Contrato <a href="https://stellar.expert/explorer/testnet/contract/CDX6G3F5DS2NUFFXZJ5XQSFHPTG6EKXY5GONXKLFLPNW6U7SVEPZ2RLJ" title="CDX6G3F5DS2NUFFXZJ5XQSFHPTG6EKXY5GONXKLFLPNW6U7SVEPZ2RLJ">CDX6G3F5…PZ2RLJ</a> · 21 tests del contrato en verde</span>
+      <span>Todo verificable en la cadena · stellar.expert</span>
     </div>
-    <div class="reparto" aria-label="Reparto de la oferta ganadora de 12 USDC">
-      <div class="lbl">Reparto de la oferta ganadora · 12 USDC</div>
-      <div class="barra"><span class="art">Artista · 9,6 USDC · 80 %</span><span class="esp">Espacio · 2,4</span></div>
-      <p class="def">Procedencia: la historia documentada de una obra, de mano en mano. Acá cada asiento es una transacción pública.</p>
+    <div class="reparto" aria-label="Reparto de la oferta ganadora de 55 USDC">
+      <div class="lbl">Reparto de la oferta ganadora · 55 USDC</div>
+      <div class="barra"><span class="art">Artista · 44 USDC · 80 %</span><span class="esp">Espacio · 11</span></div>
+      <p class="def">Lucía y Martín son ilustraciones; las cuentas son direcciones de prueba (GBQB…RDNL y GADR…23JB).</p>
     </div>
-    <div class="folio"><span>Artemi</span><span>VII / VIII</span></div>
+    <div class="folio"><span>Artemi</span><span>V / VIII</span></div>
     <aside class="notes">
-      <p>Ya está en Testnet, con veintiún tests en verde. En la subasta tres se rechazó una oferta baja, se devolvieron exactamente diez USDC de prueba al postor superado, el anti-sniping extendió el cierre y el reparto fue nueve coma seis USDC de prueba para la artista y dos coma cuatro para el espacio. Los hashes quedan en pantalla para verificarlos.</p>
-      <p>En el mundo del arte, la procedencia es la historia documentada de una obra. Acá esa historia la escribe la cadena.</p>
+      <p>Un caso real en la red de prueba: Lucía escanea el QR y ofrece 50 dólares, que quedan depositados. Martín, desde su casa, ofrece 55, y en esa misma transacción a Lucía le vuelven sus 50. Al cierre, el contrato reparte solo: 44 para la artista, 11 para el espacio. Todo verificable en la cadena.</p>
     </aside>
   </section>
 
-  <!-- VIII · CIERRE -->
-  <section class="slide" aria-label="Sala VIII: Qué aprendimos y qué sigue">
-    <div class="sala"><b>VIII</b>Epílogo</div>
-    <div class="marca">Producto y validación</div>
-    <p class="kicker">Validación y camino</p>
-    <h2>Lo probamos con gente <em>de afuera.</em></h2>
-    <div class="s-cierre">
-      <div>
-        <h3>Lo que aprendimos</h3>
-        <ul>
-          <li><b>Entrevistas:</b> <span class="todo">[COMPLETAR: N artistas y espacios de Mendoza]</span></li>
-          <li><b>Casos de impago:</b> <span class="todo">[COMPLETAR: N casos o cita]</span></li>
-          <li><b>Prueba externa:</b> <span class="todo">[COMPLETAR: N personas · tiempo promedio mm:ss]</span></li>
-          <li><b>Lo que cambiamos:</b> <span class="todo">[COMPLETAR: hallazgo → cambio]</span></li>
-        </ul>
+  <!-- VI · MODELO DE NEGOCIO -->
+  <section class="slide dark" aria-label="Sala VI: Modelo de negocio">
+    <div class="sala"><b>VI</b>Modelo de negocio</div>
+    <div class="marca">Cómo gana Artemi</div>
+    <p class="kicker">Modelo de negocio</p>
+    <h2>Artemi gana <em>cuando la obra se vende.</em></h2>
+    <div class="ingresos">
+      <div class="ingreso">
+        <div class="nro">01</div>
+        <h3>Comisión chica</h3>
+        <p class="clave">Solo cuando la obra se vende.</p>
+        <p>Si la obra no se vende, Artemi no cobra.</p>
       </div>
+      <div class="ingreso">
+        <div class="nro">02</div>
+        <h3>Plan para organizadores</h3>
+        <p class="clave">Para quienes rematan seguido.</p>
+        <div class="chips"><span>Fundaciones</span><span>Ferias</span><span>Bodegas</span></div>
+      </div>
+      <div class="ingreso">
+        <div class="nro">03</div>
+        <h3>Regalía de reventa</h3>
+        <p class="clave">Si la obra se revende, la artista vuelve a cobrar.</p>
+        <div class="reventa"><span>Artista</span><i>→</i><span>Comprador</span><i>→</i><span>Nuevo dueño</span></div>
+      </div>
+    </div>
+    <div class="folio"><span>Artemi</span><span>VI / VIII</span></div>
+    <aside class="notes">
+      <p>Artemi gana con una comisión chica solo cuando la obra se vende; con un plan para quienes organizan remates repetidamente, como fundaciones, ferias y bodegas; y con una regalía de reventa: si la obra se revende, la artista vuelve a cobrar.</p>
+    </aside>
+  </section>
+
+  <!-- VII · MARCO LEGAL -->
+  <section class="slide" aria-label="Sala VII: Marco legal">
+    <div class="sala"><b>VII</b>Marco legal</div>
+    <div class="marca">Pensado para la ley argentina</div>
+    <p class="kicker">Marco legal</p>
+    <h2>Pensado para <em>la ley argentina.</em></h2>
+    <div class="legal">
+      <div class="pilar">
+        <div class="k">No custodia fondos</div>
+        <p>La plata va directo al contrato y <b>nadie del equipo puede moverla</b>. Cada postor firma con su propia clave.</p>
+      </div>
+      <div class="pilar">
+        <div class="k">Vende el espacio</div>
+        <p>El espacio carga la obra, factura, entrega y responde ante el comprador. Artemi no compra ni vende.</p>
+      </div>
+      <div class="pilar">
+        <div class="k">Ley 20.266 · martilleros</div>
+        <p>Si el remate es formal, <b>lo conduce un martillero matriculado</b>, con Artemi como herramienta.</p>
+      </div>
+    </div>
+    <p class="leyes">También tuvimos en cuenta: Ley 27.739 y registro de PSAV de la CNV (Artemi no custodia, no intercambia ni cambia pesos por cripto) · Ley 25.246, prevención del lavado (UIF) · Ley 24.240, defensa del consumidor · Ley 25.326, datos personales · Ley 11.723, propiedad intelectual · Código Civil y Comercial y normativa de ARCA. Detalle en MARCO-LEGAL.md; no reemplaza el asesoramiento de un abogado.</p>
+    <div class="folio"><span>Artemi</span><span>VII / VIII</span></div>
+    <aside class="notes">
+      <p>Y está pensado para la ley argentina: Artemi no custodia fondos, la plata va directo al contrato y nadie del equipo puede moverla. Vende el espacio, y si el remate es formal, lo conduce un martillero matriculado, como pide la Ley 20.266 de martilleros, con Artemi como herramienta.</p>
+    </aside>
+  </section>
+
+  <!-- VIII · STELLAR + CIERRE -->
+  <section class="slide" aria-label="Sala VIII: Stellar y cierre">
+    <div class="sala"><b>VIII</b>Epílogo</div>
+    <div class="marca">Stellar Testnet</div>
+    <div class="s-final">
       <div>
-        <h3>Lo que sigue</h3>
-        <ul>
-          <li><b>Mainnet</b> con USDC de Circle: el contrato ya recibe el token como parámetro.</li>
-          <li><b>Build verificable</b> (SEP-55) del contrato.</li>
-          <li><b>Onboarding sin wallet</b> con passkeys.</li>
-          <li><b>Más muestras</b> y más espacios de Mendoza.</li>
-        </ul>
+        <p class="kicker">Corre sobre Stellar</p>
+        <div class="razones dos-r">
+          <div class="razon"><div class="k">Segundos</div><h3>Confirmaciones en segundos</h3><p>La devolución al superado llega en la misma transacción.</p></div>
+          <div class="razon"><div class="k">Mínimos</div><h3>Costos mínimos</h3><p>Liquidación del caso real: comisión de red de 0,001152 XLM.</p></div>
+        </div>
+        <p class="stack">Contrato Soroban en Stellar Testnet · CDX6G3F5…PZ2RLJ · 21 tests en verde · USDC de prueba</p>
+      </div>
+      <div class="cierre-marca">
+        <h1>Arte<em>mi</em></h1>
+        <p class="lema">El que gana, <em>ya pagó.</em></p>
+        <p class="url">artemi-arte.vercel.app</p>
       </div>
     </div>
     <div class="final">
-      <p class="lema">La obra cuelga en la pared.<br><em>La puja vive en la cadena.</em></p>
-      <p class="epigrafe">«Antes de existir en el mundo, existió en la imaginación de alguien.»<span>Sin Coordenadas · FLAT 2026</span></p>
+      <div class="meta"><div><span>Equipo</span>Fran Fernández · Antonio Chocobar · Sebastián Villarreal</div></div>
+      <p class="epigrafe">Sin Coordenadas | Argentina · BAF × Stellar · FLAT 2026<span>Demo en Stellar Testnet con USDC de prueba</span></p>
     </div>
-    <div class="folio"><span>github.com/franfernande/artemi</span><span>VIII / VIII</span></div>
+    <div class="folio"><span>github.com/franfernande/rematarte</span><span>VIII / VIII</span></div>
     <aside class="notes">
-      <p>Hablamos con [COMPLETAR: cantidad de artistas y espacios entrevistados] artistas y espacios de Mendoza y [COMPLETAR: cantidad que contó casos de impago] nos contaron casos de impago. Lo probamos con [COMPLETAR: cantidad de personas externas] personas de afuera: [COMPLETAR: cantidad que ofertó sola] ofertaron solas en [COMPLETAR: tiempo promedio mm:ss]. Lo que más trabó fue [COMPLETAR: hallazgo] y por eso cambiamos [COMPLETAR: cambio].</p>
-      <p>Después de la hackathon: mainnet con USDC de Circle, build verificable SEP-55, onboarding con passkeys y más muestras. Es el camino siguiente, no algo hecho.</p>
-      <p>La obra cuelga en la pared. La puja vive en la cadena.</p>
+      <p>Corre sobre Stellar: confirmaciones en segundos y costos mínimos. Artemi: el que gana, ya pagó.</p>
     </aside>
   </section>
 

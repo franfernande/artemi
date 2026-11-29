@@ -19,12 +19,12 @@ export default async function ArtistasPage() {
           <div>
 
             <h1 className="mt-3 text-balance font-serif text-5xl leading-[0.95] tracking-tight text-malbec sm:text-6xl lg:text-7xl">
-              <T>Artistas de Mendoza</T>
+              <T>Artistas de la muestra</T>
             </h1>
             <AcequiaDivisor />
           </div>
           <p className="mt-4 max-w-[31rem] text-lg leading-relaxed text-tinta md:mt-0 md:pb-2 md:text-right md:text-xl">
-            <T>Recorré la muestra y el archivo de artistas vinculados a Mendoza.</T>
+            <T>Recorré la muestra y el archivo de artistas.</T>
           </p>
         </div>
       </header>

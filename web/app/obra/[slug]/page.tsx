@@ -132,7 +132,7 @@ async function Ficha({ params }: { params: PageProps<"/obra/[slug]">["params"] }
             <p className="text-sm text-tinta-2"><T>{obra.tecnica}</T> · {obra.medidas} · {obra.anio}</p>
           </header>
           <TranslatedAttributes><aside id="ofertar" aria-label="Subasta" className="obra-puja min-w-0 scroll-mt-32">
-            {obra.reproduccion && <p className="demo-note"><T>Subasta de demostración · Stellar Testnet</T></p>}
+            {obra.reproduccion && <p className="demo-note"><T>Subasta de demostración · Red de prueba</T></p>}
             {auctionId === undefined ? (
               <p className="border-t border-linea py-4 font-serif text-2xl"><T>Esta obra todavía no tiene subasta publicada.</T></p>
             ) : <AuctionPanel auctionId={auctionId} titulo={obra.titulo} />}

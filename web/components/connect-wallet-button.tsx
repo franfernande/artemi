@@ -10,7 +10,7 @@ import type { WalletKind } from "@/lib/passkey-wallet";
 function walletKindLabel(kind: WalletKind | null): string {
   if (kind === "passkey") return "Cuenta con huella";
   if (kind === "device") return "Cuenta en este dispositivo";
-  return "Wallet externa";
+  return "Billetera externa";
 }
 
 function WalletKindIcon({ kind }: { kind: WalletKind | null }) {
@@ -74,7 +74,7 @@ export function ConnectWalletButton() {
     try {
       await connect();
     } catch {
-      setError("No se pudo conectar la wallet.");
+      setError("No se pudo conectar la billetera.");
     }
   }
 
@@ -121,9 +121,9 @@ export function ConnectWalletButton() {
         ) : (
           <>
             <span className="sm:hidden">
-              <T>Conectar</T><span className="sr-only"> wallet</span>
+              <T>Conectar</T><span className="sr-only"> cuenta</span>
             </span>
-            <span className="hidden sm:inline"><T>Conectar wallet</T></span>
+            <span className="hidden sm:inline"><T>Conectar cuenta</T></span>
           </>
         )}</T>
       </button>

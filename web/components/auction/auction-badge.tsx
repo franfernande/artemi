@@ -63,7 +63,7 @@ export function AuctionBadge({ auctionId }: { auctionId: number }) {
         </span>
         <span className="mt-1 block truncate text-xs text-tinta-2">
           <T>{hasBid
-            ? `Va ganando ${auction.highestBidder ? shortAddress(auction.highestBidder) : "otra wallet"}`
+            ? `Va ganando ${auction.highestBidder ? shortAddress(auction.highestBidder) : "otra cuenta"}`
             : live
               ? "Todavía nadie ofertó"
               : "La subasta terminó sin ofertas"}</T>

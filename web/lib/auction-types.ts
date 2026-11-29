@@ -1,5 +1,5 @@
 // Shared contract between the data layer (lib/auction.ts, lib/use-auction.ts) and the UI.
-// Mirrors interface I1 in docs/plan.md. Amounts are stroops (7 decimals); times are Unix seconds.
+// Mirrors interface I1 in docs/interno/plan.md. Amounts are stroops (7 decimals); times are Unix seconds.
 
 export type AuctionState = {
   id: number;

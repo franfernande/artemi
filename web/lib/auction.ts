@@ -433,10 +433,10 @@ export function toFriendlyError(error: unknown): FriendlyError {
 
   const lower = text.toLowerCase();
   if (/reject|cancel|denied|declin|closed the modal|user closed/.test(lower)) {
-    return { message: "Firma cancelada. La operación no se envió." };
+    return { message: "Operación cancelada. No se envió nada." };
   }
   if (/wrong network|network mismatch|different network|invalid network|passphrase/.test(lower)) {
-    return { message: "Tu wallet está en otra red. Cambiala a Stellar Testnet e intentá de nuevo." };
+    return { message: "Tu billetera externa está en otra red. Cambiala a la red de prueba de Stellar e intentá de nuevo." };
   }
   if (/trustline|trust line|no trust/.test(lower)) {
     return { message: "Tu cuenta no tiene habilitado el USDC de prueba. Entrá a Empezar para prepararla." };
@@ -445,10 +445,10 @@ export function toFriendlyError(error: unknown): FriendlyError {
     return { message: "No tenés suficiente USDC de prueba para esa oferta." };
   }
   if (/tx_insufficient_fee|insufficient.*xlm|xlm.*insufficient|underfunded|insufficient balance/.test(lower)) {
-    return { message: "No tenés suficiente XLM para pagar la comisión de la transacción." };
+    return { message: "Tu cuenta no tiene saldo para pagar el costo de la red." };
   }
   if (/account.*not.*found|not funded|unfunded|404/.test(lower)) {
-    return { message: "La cuenta todavía no está fondeada en Testnet." };
+    return { message: "Tu cuenta todavía no está activa en la red de prueba." };
   }
   if (/timeout|timed out|still pending|transactionstillpending/.test(lower)) {
     return { message: "La red tardó demasiado en confirmar. Esperá unos segundos y actualizá antes de reintentar." };

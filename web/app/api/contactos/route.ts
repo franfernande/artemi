@@ -10,8 +10,8 @@ const FIELD_ERRORS: Record<string, string> = {
   nombre: "Ingresá tu nombre (solo letras, entre 2 y 60 caracteres).",
   apellido: "Ingresá tu apellido (solo letras, entre 2 y 60 caracteres).",
   telefono: "Ingresá un teléfono válido, con código de área (por ejemplo, +54 9 261 123-4567).",
-  address: "La dirección de la wallet no es válida.",
-  prueba: "Falta la firma de la wallet.",
+  address: "La dirección de tu cuenta no es válida.",
+  prueba: "Falta la confirmación de tu cuenta.",
 };
 
 function failure(cause: unknown): Response {
@@ -29,7 +29,7 @@ export async function GET(request: NextRequest) {
   try {
     if (address) {
       if (!StrKey.isValidEd25519PublicKey(address)) {
-        return Response.json({ error: "La dirección de la wallet no es válida." }, { status: 400 });
+        return Response.json({ error: "La dirección de tu cuenta no es válida." }, { status: 400 });
       }
       return Response.json({ registrado: await contactoRegistrado(address) }, { headers: { "cache-control": "no-store" } });
     }
@@ -60,7 +60,7 @@ export async function POST(request: NextRequest) {
   const { prueba, ...datos } = parsed.data;
   if (!verifyContactoProof(datos, prueba, getDeploy().networkPassphrase)) {
     return Response.json(
-      { error: "No pudimos comprobar la firma de tu wallet. Volvé a intentarlo y confirmá la firma." },
+      { error: "No pudimos comprobar que la cuenta es tuya. Volvé a intentarlo y aceptá la confirmación." },
       { status: 403 },
     );
   }

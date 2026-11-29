@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { readPendingRefund } from "@/lib/auction";
 import type { AuctionEvent, AuctionPhase } from "@/lib/auction-types";
 import { useAuction } from "@/lib/use-auction";
-import { auctionPhase, formatUsdc, shortAddress } from "@/lib/format";
+import { auctionPhase, formatUsdc, shortAddress, txUrl } from "@/lib/format";
 import { useWallet } from "@/components/wallet-provider";
 import { BidForm } from "./bid-form";
 import { BidHistory } from "./bid-history";
@@ -132,7 +132,7 @@ export function AuctionPanel({ auctionId, titulo }: { auctionId: number; titulo:
   const phase = auctionPhase(auction, effectiveNow);
   const hasBid = auction.highestBid > 0n;
   const shownAmount = hasBid ? auction.highestBid : auction.minPrice;
-  const winnerAddress = auction.highestBidder ? shortAddress(auction.highestBidder) : "otra wallet";
+  const winnerAddress = auction.highestBidder ? shortAddress(auction.highestBidder) : "otra cuenta";
   const winningText = !hasBid
     ? phase === "ended" || phase === "settled"
       ? "Cerrada sin ofertas"
@@ -197,7 +197,15 @@ export function AuctionPanel({ auctionId, titulo }: { auctionId: number; titulo:
 
         {showOutbid && latestRefund && (
           <div aria-live="polite" className="rounded-sm border border-exito/35 bg-exito/5 px-4 py-3 text-sm leading-relaxed text-exito">
-            <T>Te superaron. Tus</T> {formatUsdc(latestRefund.amount)} <T>USDC ya volvieron a tu wallet.</T>
+            <T>Te superaron. Tus</T> {formatUsdc(latestRefund.amount)} <T>USDC ya volvieron a tu cuenta.</T>{" "}
+            <a
+              href={txUrl(latestRefund.txHash)}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-11 items-center font-medium underline decoration-exito/40 underline-offset-4 hover:decoration-exito"
+            >
+              <T>Ver la devolución</T>
+            </a>
           </div>
         )}
 
