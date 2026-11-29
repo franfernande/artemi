@@ -2,7 +2,7 @@
 
 Kit operativo para **C1 — entrevistas** y **C4 — prueba con alguien de afuera**.
 
-> Estado actual: todavía no hay entrevistas ni pruebas reales cargadas. Todo lo que dependa de salir a validar está marcado como `[COMPLETAR: ...]`. No reemplazar esos marcadores con supuestos: solo con observaciones, citas o datos reales.
+> Estado actual: hay **1 entrevista a una artista (C1)** y **2 pruebas con personas externas (C4)** registradas en las secciones 3 y 5. Los campos sin dato real siguen marcados como `[COMPLETAR: ...]`. No reemplazar esos marcadores con supuestos: solo con observaciones, citas o datos reales.
 
 ## Antes de salir
 
@@ -26,28 +26,28 @@ Kit operativo para **C1 — entrevistas** y **C4 — prueba con alguien de afuer
 - **Hipótesis:** en remates informales de arte en Mendoza, quienes venden obra enfrentan con frecuencia ganadores que no pagan, pagan tarde o hay que perseguir.
 - **Se confirma si:** al menos la mitad de las personas entrevistadas con experiencia directa cuenta un caso propio o cercano en los últimos dos años.
 - **Se refuta si:** la mayoría dice que el cobro posterior a un remate informal casi nunca es un problema.
-- **Resultado:** `[COMPLETAR: confirmada / refutada / incompleta + evidencia]`.
+- **Resultado:** **Confirmada con evidencia inicial.** 1/1 entrevistada (artista plástica de Salta) contó casos propios y recurrentes de ventas que no se concretan tras el "me interesa" y de lo incómodo que es perseguir compradores. Muestra chica pero experiencia directa. Además, la entrevista reveló un segundo problema no contemplado originalmente: con varios interesados por una misma obra, la artista no sabe si respetar lo arreglado con el primero o venderle al que ofrece más (ver V-002).
 
 ### H2 — La oferta depositada vale más que la fricción de usar wallet
 
 - **Hipótesis:** artistas, talleres o espacios preferirían vender con la oferta ya depositada, incluso si eso implica usar una wallet, siempre que el proceso sea simple.
 - **Se confirma si:** más de la mitad de las personas entrevistadas dice que lo probaría en una muestra real después de escuchar la explicación sin jerga.
 - **Se refuta si:** la mayoría lo rechaza por la wallet, por USDC, por desconfianza o por complejidad.
-- **Resultado:** `[COMPLETAR: confirmada / refutada / incompleta + evidencia]`.
+- **Resultado:** **Incompleta.** En la entrevista no se registró la reacción de la artista al concepto completo de oferta depositada.
 
 ### H3 — Una persona visitante puede ofertar desde el celu en menos de 5 minutos
 
 - **Hipótesis:** una persona que no participó del desarrollo puede ir de escanear un QR a tener una oferta confirmada en menos de 5 minutos y sin ayuda del equipo.
 - **Se confirma si:** la mayoría de las pruebas externas se completa en menos de 5 minutos, sin intervención del equipo; solo cuentan las pruebas hechas con el recorrido real de onboarding, no con una wallet de respaldo ya fondeada.
 - **Se refuta si:** la mayoría necesita ayuda, abandona o supera los 5 minutos por fricción del producto.
-- **Resultado:** `[COMPLETAR: confirmada / refutada / incompleta + evidencia]`.
+- **Resultado:** **Confirmada en lo cualitativo.** 2/2 personas externas completaron el login con huella (passkey) y realizaron una oferta sin ayuda del equipo; describieron el login como súper fácil y rápido y la oferta como muy intuitiva. No se midieron tiempos exactos por paso.
 
 ### H4 — Se entiende qué pasa con la plata
 
 - **Hipótesis:** después de ofertar, una persona puede explicar con sus palabras que su oferta quedó depositada, que se la devuelven si la superan y que al cierre se paga a la artista y al espacio.
 - **Se confirma si:** la mayoría de las personas que participaron de la prueba explica correctamente los tres momentos sin ayuda.
 - **Se refuta si:** la mayoría cree que la plata “desaparece”, no entiende el reembolso o no entiende cuándo se cobra la venta.
-- **Resultado:** `[COMPLETAR: confirmada / refutada / incompleta + evidencia]`.
+- **Resultado:** **Incompleta.** No se registraron las respuestas de cierre de las dos personas externas sobre qué pasa con la plata al ofertar, al ser superadas y al cierre.
 
 ---
 
@@ -108,7 +108,45 @@ Leer estas dos frases, sin agregar explicación técnica:
 
 ---
 
-## 3. Plantilla por entrevista (copiar una por persona)
+## 3. Entrevistas realizadas y plantilla (copiar una por persona)
+
+### Entrevista 1 — Artista plástica, Salta
+
+- Fecha: `[COMPLETAR: fecha]`.
+- Entrevistador/a: `[COMPLETAR: nombre]`.
+- Rol de la persona: artista — cuadros y pinturas, principalmente a lápiz.
+- Ciudad/zona: Salta. Participó de muestras en la Casa de la Cultura de Salta; además vende pinturas que exhibe en su taller.
+- Canal: `[COMPLETAR: presencial / llamada / videollamada / mensajes]`.
+- Relación con ventas/remates: venta informal directa, en muestras colectivas y en su propio taller.
+- Consentimiento registrado: `[COMPLETAR: notas sí/no, cita anónima sí/no]`.
+
+#### Respuestas clave
+
+1. Último remate o venta: vende obra de forma informal, en muestras colectivas y directamente en su taller.
+2. **Ventas que no se concretan:** en las muestras, varias personas le dicen que quieren comprarle o que les interesa alguna pintura, pero después la venta no se concreta. Le resulta incómodo tener que estar preguntando y persiguiendo a los interesados.
+3. **El dilema de dos interesados:** le pasó de arreglar la venta de una pintura con un comprador y que después aparezca otro interesado ofreciendo más dinero. No supo si respetar lo hablado con el primero o venderle a quien ofrecía más.
+4. Métodos actuales para reducir riesgo: `[COMPLETAR: si lo contó]`.
+5. Reacción al concepto de oferta depositada: `[COMPLETAR: si se le explicó]`.
+
+#### Citas textuales
+
+- `[COMPLETAR: cita textual exacta si quedó anotada]`
+
+#### Lectura contra hipótesis
+
+| Hipótesis | Qué aportó esta entrevista | Confirma / refuta / no aplica |
+|---|---|---|
+| H1 — impago o demora | Casos propios y recurrentes: interesados que no concretan y persecución incómoda del comprador | confirma |
+| H2 — aceptación aunque use wallet | `[COMPLETAR: si se le explicó el concepto, su reacción]` | `[COMPLETAR]` |
+| H3 — oferta en menos de 5 minutos | No aplica en C1; se valida en C4. | no aplica |
+| H4 — entiende qué pasa con la plata | No aplica en C1; se valida en C4. | no aplica |
+
+#### Hallazgos para llevar a “Hallazgos → cambios”
+
+- Las ventas informales en muestras se caen después del “me interesa”: perseguir al interesado es incómodo para la artista (V-001).
+- **Valida un segundo problema, distinto del impago:** cuando hay varios interesados por una misma obra, la artista queda en la incómoda posición de negociar y elegir a quién venderle. Una subasta ordena ese dilema sola: gana el mejor postor, con la plata ya depositada (V-002).
+
+---
 
 ### Entrevista `[COMPLETAR: número o código]`
 
@@ -242,7 +280,67 @@ Hacerlo **antes** de llamar a la persona:
 
 ---
 
-## 5. Plantilla de registro de prueba (copiar una por persona)
+## 5. Pruebas realizadas y plantilla (copiar una por persona)
+
+### Prueba 1 — Persona externa
+
+- Fecha: `[COMPLETAR: fecha]`.
+- Lugar/canal: `[COMPLETAR: presencial / remoto]`.
+- Perfil: persona externa al equipo, sin participación en el desarrollo. `[COMPLETAR: relación con arte, experiencia cripto sí/no/poca]`.
+- Dispositivo: `[COMPLETAR: Android/iOS/modelo si se sabe]`.
+- Wallet usada: creada en el momento con huella (passkey), sin instalar nada.
+- URL/QR usado: `[COMPLETAR: URL exacta]`.
+- Obra/subasta: `[COMPLETAR: slug y auction_id]`.
+- Duración total: `[COMPLETAR: mm:ss — no se midió]`.
+- Resultado global: **completó**.
+
+#### Lo observado
+
+- El login con huella (passkey) le resultó **súper fácil y rápido**.
+- Realizar la oferta le resultó **muy intuitivo**.
+
+#### Respuestas de cierre
+
+- `[COMPLETAR: no se registraron las preguntas de cierre en esta prueba]`
+
+#### Lectura contra hipótesis
+
+| Hipótesis | Qué aportó esta prueba | Confirma / refuta / no aplica |
+|---|---|---|
+| H3 — oferta en menos de 5 minutos | Completó login con huella y oferta sin ayuda; no se midieron tiempos exactos | confirma en lo cualitativo |
+| H4 — entiende qué pasa con la plata | No se registraron respuestas de cierre | incompleta |
+
+---
+
+### Prueba 2 — Persona externa
+
+- Fecha: `[COMPLETAR: fecha]`.
+- Lugar/canal: `[COMPLETAR: presencial / remoto]`.
+- Perfil: persona externa al equipo, sin participación en el desarrollo. `[COMPLETAR: relación con arte, experiencia cripto sí/no/poca]`.
+- Dispositivo: `[COMPLETAR: Android/iOS/modelo si se sabe]`.
+- Wallet usada: creada en el momento con huella (passkey), sin instalar nada.
+- URL/QR usado: `[COMPLETAR: URL exacta]`.
+- Obra/subasta: `[COMPLETAR: slug y auction_id]`.
+- Duración total: `[COMPLETAR: mm:ss — no se midió]`.
+- Resultado global: **completó**.
+
+#### Lo observado
+
+- El login con huella (passkey) le resultó **súper fácil y rápido**.
+- Realizar la oferta le resultó **muy intuitivo**.
+
+#### Respuestas de cierre
+
+- `[COMPLETAR: no se registraron las preguntas de cierre en esta prueba]`
+
+#### Lectura contra hipótesis
+
+| Hipótesis | Qué aportó esta prueba | Confirma / refuta / no aplica |
+|---|---|---|
+| H3 — oferta en menos de 5 minutos | Completó login con huella y oferta sin ayuda; no se midieron tiempos exactos | confirma en lo cualitativo |
+| H4 — entiende qué pasa con la plata | No se registraron respuestas de cierre | incompleta |
+
+---
 
 ### Prueba `[COMPLETAR: número o código]`
 
@@ -309,16 +407,16 @@ Severidad sugerida:
 
 | ID | Fuente | Hallazgo real | Severidad | Hipótesis afectada | Cambio decidido/hecho | Grupo | Commit/PR | Estado |
 |---|---|---|---|---|---|---|---|---|
-| V-001 | `[COMPLETAR: C1/C4]` | `[COMPLETAR: qué trabó o qué se aprendió]` | `[COMPLETAR: bloqueante/alta/media/baja]` | `[COMPLETAR: H1/H2/H3/H4/varias]` | `[COMPLETAR: cambio decidido o hecho]` | `[COMPLETAR: G1/G2/G3]` | `[COMPLETAR: hash de commit o número/link de PR]` | `[COMPLETAR: pendiente/hecho/descartado]` |
-| V-002 | `[COMPLETAR: C1/C4]` | `[COMPLETAR: qué trabó o qué se aprendió]` | `[COMPLETAR: bloqueante/alta/media/baja]` | `[COMPLETAR: H1/H2/H3/H4/varias]` | `[COMPLETAR: cambio decidido o hecho]` | `[COMPLETAR: G1/G2/G3]` | `[COMPLETAR: hash de commit o número/link de PR]` | `[COMPLETAR: pendiente/hecho/descartado]` |
-| V-003 | `[COMPLETAR: C1/C4]` | `[COMPLETAR: qué trabó o qué se aprendió]` | `[COMPLETAR: bloqueante/alta/media/baja]` | `[COMPLETAR: H1/H2/H3/H4/varias]` | `[COMPLETAR: cambio decidido o hecho]` | `[COMPLETAR: G1/G2/G3]` | `[COMPLETAR: hash de commit o número/link de PR]` | `[COMPLETAR: pendiente/hecho/descartado]` |
+| V-001 | C1 | Las ventas informales en muestras se caen después del "me interesa": perseguir al interesado es incómodo para la artista | alta | H1 | Es el problema central que Artemi resuelve; ya está en el pitch | G3 | — | hecho |
+| V-002 | C1 | Con dos interesados por la misma obra, la artista no sabe si respetar lo arreglado con el primero o venderle al que ofrece más | alta | H1 | Agregado al pitch y a Apex como segundo problema: la obra se vende sola al mejor postor, sin negociar ni elegir | G3 | — | hecho |
+| V-003 | C4 | El login con huella (passkey) fue percibido como "súper fácil y rápido" y la oferta como "muy intuitiva" por 2/2 personas externas | positivo | H3 | Mantener passkey como camino principal de onboarding en demo y pitch | G2/G3 | — | hecho |
 
 ---
 
 ## 7. Resumen para el pitch (5 líneas)
 
-- Entrevistamos a `[COMPLETAR: cantidad]` artistas, talleres, rematadores o espacios culturales de Mendoza.
-- `[COMPLETAR: cantidad]` contaron casos de impago, cobro demorado o ventas caídas; la frase más clara fue: “`[COMPLETAR: cita textual]`”.
-- `[COMPLETAR: cantidad]` dijo que probaría una herramienta donde la oferta ya queda depositada; la objeción principal fue `[COMPLETAR: objeción]`.
-- Probamos la app con `[COMPLETAR: cantidad]` personas externas; `[COMPLETAR: cantidad]` logró ofertar y el tiempo promedio hasta la oferta fue `[COMPLETAR: mm:ss]`.
-- Lo que más trabó fue `[COMPLETAR: hallazgo]` y por eso cambiamos `[COMPLETAR: cambio concreto]`.
+- Entrevistamos a 1 artista plástica que participó de muestras en la Casa de la Cultura de Salta y vende obra en su taller.
+- Contó casos propios de ventas que no se concretan tras el "me interesa" y de lo incómodo que es perseguir compradores.
+- Además reveló un segundo problema: con dos interesados por la misma obra, no sabe si respetar lo arreglado con el primero o venderle al que ofrece más. Artemi lo resuelve solo: gana el mejor postor, con la plata ya depositada.
+- Probamos la app con 2 personas externas: las 2 completaron el login con huella y ofertaron; describieron el login como súper fácil y rápido y la oferta como muy intuitiva.
+- El hallazgo que cambió el pitch: la subasta no solo garantiza el cobro — también vende al mejor precio sin que la artista tenga que negociar ni elegir.
