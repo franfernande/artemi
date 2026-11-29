@@ -198,4 +198,3 @@ No: en el contrato actual no hay ninguna función para que el admin retire fondo
 ## Pendientes (no decir hasta tenerlos)
 
 - `[COMPLETAR: link al video de respaldo cuando exista]`
-- `[COMPLETAR: datos de validación con artistas, espacios y público, solo si son reales (docs/interno/validacion.md)]`

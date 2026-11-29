@@ -10,7 +10,7 @@
 | **Video demo** | <https://www.youtube.com/watch?v=HoaGhFmnfA4> |
 | **Slides** | <https://docs.google.com/presentation/d/1mehDxbuRjmFCFWVvy9o3c6XO62YDAb4b/edit?usp=sharing> |
 
-**A simple vista:** [Pitch](PITCH.md) · [Modelo de negocio](MODELO-DE-NEGOCIO.md) · [Stellar y caso real](STELLAR.md) · [Marco legal](MARCO-LEGAL.md) · [Guion de la demo](DEMO.md)
+**A simple vista:** [Pitch](PITCH.md) · [Modelo de negocio](MODELO-DE-NEGOCIO.md) · [Stellar y caso real](STELLAR.md) · [Marco legal](MARCO-LEGAL.md) · [Validación](VALIDACION.md) · [Guion de la demo](DEMO.md)
 
 Proyecto para la hackathon **Sin Coordenadas | Argentina** ([bases y requisitos](https://sincoordenada-argentina.netlify.app/#reto)), organizada por BAF × Stellar junto a ToraBlock y FLAT. **Eje I · Arte**: proyectos que ayudan a crear, mostrar, vender o financiar obra. Entrega: sábado 28 de noviembre, 23:59 (hora de Argentina), en Apex.
 
@@ -21,6 +21,8 @@ Proyecto para la hackathon **Sin Coordenadas | Argentina** ([bases y requisitos]
 Muchos remates de arte se hacen por comentarios de Instagram o a mano alzada. Después, quien gana no siempre paga: la artista o el taller queda esperando una transferencia que quizá nunca llega, o teniendo que salir a cobrarle a alguien. La promesa de compra no vale nada; solo vale la plata en la cuenta.
 
 Además, cuando una obra está en exposición puede tener varios interesados: queda en manos de la artista decidir a quién vender, o negociar y elegir al mejor postor.
+
+**Validado con gente real:** una artista plástica de Salta nos contó las dos situaciones con casos propios, y 2 personas externas entraron con su huella y ofertaron sin ayuda. Detalle en [`VALIDACION.md`](VALIDACION.md).
 
 ## La solución
 
@@ -266,7 +268,7 @@ Skills generales para la web (G2):
 | Criterio | Cómo lo cubrimos |
 |---|---|
 | **Funcionalidad** | App en producción en Stellar Testnet: ficha por QR, entrada con passkey, ofertas reales end-to-end con devolución automática, liquidación y panel del espacio (carga de obras, QR, ventas). Contrato con 21 tests en verde. |
-| **Problema validado** | El problema (ganadores que no pagan en remates informales por Instagram o a mano alzada) es el punto de partida del equipo. Todavía no hay entrevistas ni pruebas externas cargadas: el kit con las hipótesis H1–H4, la guía de entrevista y la prueba con alguien de afuera está en [`docs/interno/validacion.md`](docs/interno/validacion.md). |
+| **Problema validado** | Entrevista a 1 artista plástica de Salta: confirmó las ventas que se caen después del "me interesa" y reveló un segundo problema, varios interesados por la misma obra, que sumamos al pitch. Prueba con 2 personas externas: las 2 entraron con huella y ofertaron sin ayuda. Resumen, cambios y lo que falta validar en [`VALIDACION.md`](VALIDACION.md). |
 | **Uso de Stellar** | Sin contrato, alguien tendría que custodiar la plata; con Soroban nadie la guarda: escrow, devolución en la misma transacción y reparto automático, verificables en la cadena (subasta 5, ver [Caso real verificable](#caso-real-verificable) y [Por qué Stellar](#por-qué-stellar)). |
 | **Experiencia y diseño** | Mobile-first: escanear un QR, entrar con la huella y ofertar en 2 toques, sin instalar nada ni conectar una wallet para mirar. Video demo y placas en [`docs/slides/`](docs/slides/). |
 | **Historia y potencial** | Para artistas, talleres y espacios culturales que venden durante una muestra; mercado con fuentes, modelo de negocio y hoja de ruta en [Mercado y hoja de ruta](#mercado-y-hoja-de-ruta). |
@@ -283,6 +285,7 @@ Skills generales para la web (G2):
 - [`PITCH.md`](PITCH.md): pitch para el jurado, evidencia y preguntas frecuentes.
 - [`DEMO.md`](DEMO.md): guion de la demo.
 - [`MODELO-DE-NEGOCIO.md`](MODELO-DE-NEGOCIO.md): cómo gana Artemi, con cifras reales, mercado y hoja de ruta.
+- [`VALIDACION.md`](VALIDACION.md): entrevista y pruebas reales, qué cambiamos y qué falta validar.
 - [`STELLAR.md`](STELLAR.md): por qué Stellar, el caso real verificable y cómo funciona el contrato.
 - [`MARCO-LEGAL.md`](MARCO-LEGAL.md): marco legal del proyecto.
 - [`docs/slides/`](docs/slides/): slides del pitch y placas del video (HTML offline y PowerPoint).
