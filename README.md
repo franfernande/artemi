@@ -10,6 +10,8 @@
 | **Video demo** | <https://www.youtube.com/watch?v=HoaGhFmnfA4> |
 | **Slides** | <https://docs.google.com/presentation/d/1mehDxbuRjmFCFWVvy9o3c6XO62YDAb4b/edit?usp=sharing> |
 
+**A simple vista:** [Pitch](PITCH.md) · [Modelo de negocio](MODELO-DE-NEGOCIO.md) · [Stellar y caso real](STELLAR.md) · [Marco legal](MARCO-LEGAL.md) · [Guion de la demo](DEMO.md)
+
 Proyecto para la hackathon **Sin Coordenadas | Argentina** ([bases y requisitos](https://sincoordenada-argentina.netlify.app/#reto)), organizada por BAF × Stellar junto a ToraBlock y FLAT. **Eje I · Arte**: proyectos que ayudan a crear, mostrar, vender o financiar obra. Entrega: sábado 28 de noviembre, 23:59 (hora de Argentina), en Apex.
 
 ---
@@ -280,6 +282,8 @@ Skills generales para la web (G2):
 
 - [`PITCH.md`](PITCH.md): pitch para el jurado, evidencia y preguntas frecuentes.
 - [`DEMO.md`](DEMO.md): guion de la demo.
+- [`MODELO-DE-NEGOCIO.md`](MODELO-DE-NEGOCIO.md): cómo gana Artemi, con cifras reales, mercado y hoja de ruta.
+- [`STELLAR.md`](STELLAR.md): por qué Stellar, el caso real verificable y cómo funciona el contrato.
 - [`MARCO-LEGAL.md`](MARCO-LEGAL.md): marco legal del proyecto.
 - [`docs/slides/`](docs/slides/): slides del pitch y placas del video (HTML offline y PowerPoint).
 - [`docs/interno/plan.md`](docs/interno/plan.md): plan de trabajo, decisiones D1–D4 e interfaces I1–I4.
