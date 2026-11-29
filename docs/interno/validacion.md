@@ -26,7 +26,7 @@ Kit operativo para **C1 — entrevistas** y **C4 — prueba con alguien de afuer
 - **Hipótesis:** en remates informales de arte en Mendoza, quienes venden obra enfrentan con frecuencia ganadores que no pagan, pagan tarde o hay que perseguir.
 - **Se confirma si:** al menos la mitad de las personas entrevistadas con experiencia directa cuenta un caso propio o cercano en los últimos dos años.
 - **Se refuta si:** la mayoría dice que el cobro posterior a un remate informal casi nunca es un problema.
-- **Resultado:** **Confirmada con evidencia inicial.** 1/1 entrevistada (artista plástica de Salta) contó casos propios y recurrentes de ventas que no se concretan tras el "me interesa" y de lo incómodo que es perseguir compradores. Muestra chica pero experiencia directa. Además, la entrevista reveló un segundo problema no contemplado originalmente: con varios interesados por una misma obra, la artista no sabe si respetar lo arreglado con el primero o venderle al que ofrece más (ver V-002).
+- **Resultado:** **Confirmada con evidencia inicial.** 1/1 entrevistada (Marita Rhul, peluquera y pintora) contó casos propios y recurrentes de ventas que no se concretan tras el "me interesa" y de lo incómodo que es perseguir compradores. Muestra chica pero experiencia directa. Además, la entrevista reveló un segundo problema no contemplado originalmente: con varios interesados por una misma obra, la artista no sabe si respetar lo arreglado con el primero o venderle al que ofrece más (ver V-002).
 
 ### H2 — La oferta depositada vale más que la fricción de usar wallet
 
@@ -110,15 +110,15 @@ Leer estas dos frases, sin agregar explicación técnica:
 
 ## 3. Entrevistas realizadas y plantilla (copiar una por persona)
 
-### Entrevista 1 — Artista plástica, Salta
+### Entrevista 1 — Marita Rhul, peluquera y pintora
 
-- Fecha: `[COMPLETAR: fecha]`.
+- Fecha: 28/11/2026, entre las 14:00 y las 17:00.
 - Entrevistador/a: `[COMPLETAR: nombre]`.
-- Rol de la persona: artista — cuadros y pinturas, principalmente a lápiz.
-- Ciudad/zona: Salta. Participó de muestras en la Casa de la Cultura de Salta; además vende pinturas que exhibe en su taller.
+- Rol de la persona: peluquera y pintora — cuadros y pinturas, principalmente a lápiz.
+- Ciudad/zona: `[COMPLETAR: ciudad]`. Participó de muestras en la Casa de la Cultura de Salta; además vende pinturas que exhibe en su taller.
 - Canal: `[COMPLETAR: presencial / llamada / videollamada / mensajes]`.
 - Relación con ventas/remates: venta informal directa, en muestras colectivas y en su propio taller.
-- Consentimiento registrado: `[COMPLETAR: notas sí/no, cita anónima sí/no]`.
+- Consentimiento registrado: `[COMPLETAR: confirmar si se puede citar su nombre en la presentación]`.
 
 #### Respuestas clave
 
@@ -284,7 +284,7 @@ Hacerlo **antes** de llamar a la persona:
 
 ### Prueba 1 — Persona externa
 
-- Fecha: `[COMPLETAR: fecha]`.
+- Fecha: 28/11/2026, entre las 14:00 y las 17:00.
 - Lugar/canal: `[COMPLETAR: presencial / remoto]`.
 - Perfil: persona externa al equipo, sin participación en el desarrollo. `[COMPLETAR: relación con arte, experiencia cripto sí/no/poca]`.
 - Dispositivo: `[COMPLETAR: Android/iOS/modelo si se sabe]`.
@@ -298,6 +298,7 @@ Hacerlo **antes** de llamar a la persona:
 
 - El login con huella (passkey) le resultó **súper fácil y rápido**.
 - Realizar la oferta le resultó **muy intuitivo**.
+- En la misma jornada (14:00–17:00) se probaron devoluciones reales en la app: al superarse una oferta, la plata del postor anterior volvió en la misma transacción.
 
 #### Respuestas de cierre
 
@@ -314,7 +315,7 @@ Hacerlo **antes** de llamar a la persona:
 
 ### Prueba 2 — Persona externa
 
-- Fecha: `[COMPLETAR: fecha]`.
+- Fecha: 28/11/2026, entre las 14:00 y las 17:00.
 - Lugar/canal: `[COMPLETAR: presencial / remoto]`.
 - Perfil: persona externa al equipo, sin participación en el desarrollo. `[COMPLETAR: relación con arte, experiencia cripto sí/no/poca]`.
 - Dispositivo: `[COMPLETAR: Android/iOS/modelo si se sabe]`.
@@ -328,6 +329,7 @@ Hacerlo **antes** de llamar a la persona:
 
 - El login con huella (passkey) le resultó **súper fácil y rápido**.
 - Realizar la oferta le resultó **muy intuitivo**.
+- En la misma jornada (14:00–17:00) se probaron devoluciones reales en la app: al superarse una oferta, la plata del postor anterior volvió en la misma transacción.
 
 #### Respuestas de cierre
 
@@ -415,7 +417,7 @@ Severidad sugerida:
 
 ## 7. Resumen para el pitch (5 líneas)
 
-- Entrevistamos a 1 artista plástica que participó de muestras en la Casa de la Cultura de Salta y vende obra en su taller.
+- Entrevistamos a Marita Rhul, peluquera y pintora, que participó de muestras en la Casa de la Cultura de Salta y vende obra en su taller.
 - Contó casos propios de ventas que no se concretan tras el "me interesa" y de lo incómodo que es perseguir compradores.
 - Además reveló un segundo problema: con dos interesados por la misma obra, no sabe si respetar lo arreglado con el primero o venderle al que ofrece más. Artemi lo resuelve solo: gana el mejor postor, con la plata ya depositada.
 - Probamos la app con 2 personas externas: las 2 completaron el login con huella y ofertaron; describieron el login como súper fácil y rápido y la oferta como muy intuitiva.
